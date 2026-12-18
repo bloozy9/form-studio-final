@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCTRA. Парфюм для ночи</title>
+<meta name="description" content="NOCTRA: нишевый парфюмерный дом. Четыре композиции, собранные ночью.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="cur" id="cd"></div><div class="cur ring" id="cr"></div>
+
+<header>
+  <a href="#hero" class="mark" data-link>NOCTRA</a>
+  <div class="hr">
+    <button type="button" id="cartBtn">Корзина <span id="cartN">0</span></button>
+    <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Меню</button>
+  </div>
+</header>
+
+<nav id="menu" aria-label="Основное меню">
+  <a href="#story" data-link>История</a>
+  <a href="#collection" data-link>Коллекция</a>
+  <a href="#detail" data-link>Аромат</a>
+  <a href="#ingredients" data-link>Состав</a>
+  <a href="#final" data-link>Заказать</a>
+</nav>
+
+<div class="halo" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main>
+  <section class="sec hero" id="hero" data-pose="0,1.12,1">
+    <span class="vline v1"></span><span class="vline v2"></span>
+    <p class="side l">Коллекция 01</p><p class="side r">Основан в 2019</p>
+    <h1 class="logo" aria-label="NOCTRA"><i>N</i><i>O</i><i>C</i><i>T</i><i>R</i><i>A</i></h1>
+    <div class="sub in">
+      <p>Парфюм для часов после полуночи.</p>
+      <p class="vol">Eau de Parfum<br>50 мл</p>
+      <p class="hint">Прокрутите вниз</p>
+    </div>
+  </section>
+
+  <section class="sec story" id="story" data-pose="2.1,.85,.3">
+    <span class="ghost" data-sp="12" aria-hidden="true">Ночь</span>
+    <div class="in">
+      <h2 class="rv">Аромат, который собирают только ночью.</h2>
+      <p class="rv">NOCTRA родилась в мастерской без окон. Мы исходим из простого допущения: запах яснее всего, когда вокруг тишина и тёмное стекло.</p>
+      <p class="rv">Каждый флакон выдувается вручную. Жидкость выдерживается девяносто ночей в холодном хранилище. Мы выпускаем по тысяче флаконов на композицию, не больше.</p>
+      <ul class="facts rv"><li><b>90</b><span>ночей выдержки в холодном хранилище</span></li><li><b>1000</b><span>флаконов на каждую композицию</span></li><li><b>0</b><span>окон в мастерской</span></li></ul>
+    </div>
+  </section>
+
+  <section class="sec coll" id="collection" data-pose="-2.3,.8,.3">
+    <span class="ghost r" data-sp="-10" aria-hidden="true">Нота</span>
+    <div class="in">
+      <h2 class="rv">Четыре композиции</h2>
+      <p class="lead rv">Выберите аромат, и флакон примет его цвет.</p>
+      <div class="rows" id="list"></div>
+    </div>
+  </section>
+
+  <section class="sec detail" id="detail" data-pose="0,1.15,.4">
+    <div class="in det"><span class="orbit" aria-hidden="true"><i></i></span>
+      <div class="dl">
+        <h2 id="dName">Amber Void</h2>
+        <p id="dDesc"></p>
+      </div>
+      <div class="dr">
+        <div class="tabs" role="tablist" aria-label="Пирамида аромата">
+          <button type="button" role="tab" data-tab="top" aria-selected="true">Верхние ноты</button>
+          <button type="button" role="tab" data-tab="heart" aria-selected="false">Сердце</button>
+          <button type="button" role="tab" data-tab="base" aria-selected="false">База</button>
+        </div>
+        <ul id="notes"></ul>
+        <div class="buy"><span id="dPrice"></span><button type="button" class="btn" id="addBtn">Добавить в корзину</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ingr" id="ingredients" data-pose="2.2,.8,.3">
+    <span class="ghost r" data-sp="10" aria-hidden="true">Дым</span>
+    <div class="in">
+      <h2 class="rv">Из чего сделана ночь</h2>
+      <ul class="ilist">
+        <li><b>Ладан омани</b><span>Оман. Смола и холодный дым.</span><i class="bar" style="--w:90%"></i></li>
+        <li><b>Чёрная ваниль</b><span>Мадагаскар. Густая сладость.</span><i class="bar" style="--w:70%"></i></li>
+        <li><b>Ирис</b><span>Флоренция. Пудровый металл.</span><i class="bar" style="--w:55%"></i></li>
+        <li><b>Серый янтарь</b><span>Балтика. Тёплая кожа.</span><i class="bar" style="--w:80%"></i></li>
+        <li><b>Ветивер</b><span>Гаити. Сухая земля.</span><i class="bar" style="--w:65%"></i></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec fin" id="final" data-pose="0,1.1,.7">
+    <span class="ghost b" data-sp="-8" aria-hidden="true">NOCTRA</span>
+    <h2 class="rv in">Ночь начинается с одной капли.</h2>
+    <div class="in">
+      <button type="button" class="btn big" data-order>Заказать образец 2 мл</button>
+      <p class="foot">NOCTRA, 2026. Выпуск ограничен.</p>
+    </div>
+  </section>
+</main>
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+  <div class="cart-head">
+    <div>
+      <span class="cart-kicker">NOCTRA / YOUR SELECTION</span>
+      <h2>Корзина <span id="cartTotalN">0</span></h2>
+    </div>
+    <button type="button" id="cartClose" aria-label="Закрыть">×</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <p class="cart-empty">Ваша корзина пока пуста.</p>
+  </div>
+
+  <div class="cart-bottom">
+    <div class="cart-sum">
+      <span>Итого</span>
+      <strong id="cartSum">0 ₽</strong>
+    </div>
+    <button type="button" class="btn cart-checkout" id="cartCheckout">
+      Оформить заказ
+    </button>
+    <p>Доставка рассчитывается отдельно</p>
+  </div>
+</aside>
+
+<dialog id="order">
+  <form method="dialog" id="orderForm">
+    <h3>Образец 2 мл</h3>
+    <p id="orderFor"></p>
+    <label>Электронная почта<input type="email" id="email" required placeholder="name@mail.com"></label>
+    <div class="acts"><button type="button" class="btn" id="cancel">Закрыть</button><button type="submit" class="btn">Отправить заявку</button></div>
+    <p id="ok" role="status"></p>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+<script src="noctra-polish.js"></script>
+</body>
+</html> 
