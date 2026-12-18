@@ -4304,6 +4304,14 @@ footer {
     height: 350px;
     min-height: 350px;
   }
+}@media (max-width: 650px) {
+  .hero-visual-orbit {
+    z-index: 3 !important;
+  }
+
+  .hero-visual-object {
+    z-index: 2 !important;
+  }
 }
 
 
