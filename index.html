@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="FORM Studio — создание современных сайтов и цифровых решений.">
+  <title>FORM Studio — Digital Experience</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+ <div class="ambient-sphere">
+  <div class="sphere-core"></div>
+  <div class="sphere-ring sphere-ring-one"></div>
+  <div class="sphere-ring sphere-ring-two"></div>
+  <div class="sphere-shine"></div>
+</div> <div class="ambient-scene" id="ambientScene">
+    <div class="ambient-glow one"></div>
+    <div class="ambient-glow two"></div>
+    <div class="ambient-device">
+      <div class="ambient-reflection"></div>
+      <div class="device-camera"></div>
+      <div class="device-screen-content">
+        <div class="device-topline">
+          <span>FORM STUDIO</span><span>2026</span>
+        </div>
+        <div class="device-logo">FORM.</div>
+        <div class="device-caption">
+          DIGITAL DESIGN<br>
+          CREATIVE DEVELOPMENT
+        </div>
+        <div class="device-bottomline">
+          <span>DESIGNED TO IMPRESS</span><span>01 — 05</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <a href="#home" class="logo">FORM<span>.</span></a>
+
+    <nav class="nav" id="nav">
+      <a href="#works">Работы</a>
+      <a href="#services">Услуги</a>
+      <a href="#calculator">Стоимость</a>
+      <a href="#process">Процесс</a>
+      <a href="#about">О студии</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+
+    <a href="#calculator" class="header-cta">Обсудить проект <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+
+   
+<!-- HERO -->
+<section class="hero hero-v2" id="home">
+  <div class="shooting-stars">
+  <span></span><span></span>
+  <span></span><span></span>
+  <span></span><span></span>
+  <span></span><span></span>
+</div>
+  <div class="hero-top">
+    <span class="eyebrow">INDEPENDENT DIGITAL STUDIO</span>
+    <span class="hero-index">EST. 2026 / 001</span>
+  </div>
+
+  <div class="hero-v2-content">
+    <div class="hero-v2-copy">
+      <div class="hero-status">
+        <span class="status-dot"></span>
+        DIGITAL DESIGN & DEVELOPMENT
+      </div>
+
+      <h1>
+        Создаём<br>
+        цифровую<br>
+        <span class="hero-outline">форму.</span>
+      </h1>
+
+      <p class="hero-description">
+        Разрабатываем сайты с характером.
+        Продуманный дизайн, современные технологии
+        и внимание к каждой детали.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#works" class="button button-light">
+          Смотреть проекты <span>↗</span>
+        </a>
+        <a href="#calculator" class="button button-outline">
+          Обсудить проект
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-v2-visual">
+    <div class="hero-visual-orbit orbit-one"></div>
+<div class="hero-visual-orbit orbit-two"></div>
+<div class="hero-visual-orbit orbit-three"></div>
+
+      <div class="hero-visual-object">
+        <div class="visual-object-inner">
+          <span class="visual-object-label">F / 001</span>
+          <span class="visual-object-symbol">F</span>
+          <span class="visual-object-caption">FORM STUDIO</span>
+        </div>
+      </div>
+
+      </div>
+
+      <div class="hero-visual-index">DESIGNED TO IMPRESS · 2026</div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <span>SCROLL TO EXPLORE ↓</span>
+    <span>DESIGNED WITH PURPOSE</span>
+  </div>
+</section>
+
+
+    <!-- WORKS -->
+    <section class="section works" id="works">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">01 / SELECTED WORKS</span>
+          <h2>Избранные <span>проекты.</span></h2>
+        </div>
+        <p>Каждый проект — отдельная идея, собственный характер и визуальный язык.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card" data-project="sorrel">
+          <a class="project-link" href="./Sorrel/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="project-image sorrel-image">
+              <div class="project-overlay">
+                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
+              </div>
+              <div class="sorrel-preview">
+                <img src="./sorrel-preview.png" alt="Предпросмотр проекта Sorrel">
+              </div>
+            </div>
+          </a>
+          <div class="project-info">
+            <div><h3>Sorrel</h3><span>Кофейня / Веб-сайт</span></div>
+            <button class="case-button" data-open-case="sorrel">О проекте ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-project="blackline">
+          <a class="project-link" href="./BLACKLINE/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="project-image blackline-image">
+              <div class="project-overlay">
+                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
+              </div>
+              <img src="./blackline-preview.png" class="blackline-preview-image" alt="Предпросмотр проекта BLACKLINE">
+            </div>
+          </a>
+          <div class="project-info">
+            <div><h3>BLACKLINE</h3><span>Барбершоп / Веб-сайт</span></div>
+            <button class="case-button" data-open-case="blackline">О проекте ↗</button>
+          </div>
+        </article>
+
+        <!-- NOCTRA -->
+        <article class="project-card" data-project="noctra">
+          <a class="project-link" href="./NOCTRA/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="project-image noctra-image">
+              <div class="project-overlay">
+                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
+              </div>
+
+              <div class="noctra-preview">
+                <span class="noctra-label">PARFUM / COLLECTION 01</span>
+                <span class="noctra-wordmark">NOCTRA</span>
+                <span class="noctra-caption">PERFUME FOR THE HOURS AFTER MIDNIGHT</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="project-info">
+            <div>
+              <h3>NOCTRA</h3>
+              <span>Парфюмерный бренд / 3D Experience</span>
+           <button class="case-button" data-open-case="noctra">О проекте ↗</button>
+            </div>
+            <span class="project-number">03 ↗</span>
+          </div>
+        </article>
+        <!-- BIG BRO -->
+        <article class="project-card" data-project="bigbro">
+          <a class="project-link" href="./BIG BRO/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="project-image bigbro-image">
+              <div class="project-overlay">
+                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
+              </div>
+              <img src="./bigbro-preview.png" alt="BIG BRO — концепт сайта">
+            </div>
+          </a>
+          <div class="project-info">
+            <div>
+              <h3>BIG BRO</h3>
+              <span>Барбершопы / Концепт сайта</span>
+            </div>
+            <button class="case-button" data-open-case="bigbro">О проекте ↗</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section services" id="services">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">02 / WHAT WE DO</span>
+          <h2>Создаём цифровое <span>пространство.</span></h2>
+        </div>
+        <p>От первой идеи до готового сайта, который работает на ваш бизнес.</p>
+      </div>
+
+      <div class="services-list">
+        <div class="service"><span>01</span><h3>Разработка сайтов</h3><p>Современные сайты для бизнеса и личных проектов.</p><span>↗</span></div>
+        <div class="service"><span>02</span><h3>Дизайн интерфейсов</h3><p>Продуманный внешний вид и удобное взаимодействие.</p><span>↗</span></div>
+        <div class="service"><span>03</span><h3>Адаптация под устройства</h3><p>Корректная работа на смартфонах, планшетах и компьютерах.</p><span>↗</span></div>
+        <div class="service"><span>04</span><h3>Интерактивные функции</h3><p>Анимации, формы, калькуляторы и другие возможности.</p><span>↗</span></div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="section calculator-section" id="calculator">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">03 / PROJECT ESTIMATE</span>
+          <h2>Рассчитаем ваш <span>проект.</span></h2>
+        </div>
+        <p>Выберите необходимые параметры и получите предварительную оценку.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <div class="calculator-panel">
+          <div class="calc-step">
+            <span class="calc-number">01</span>
+            <div>
+              <h3>Какой сайт вам нужен?</h3>
+              <p>Выберите формат будущего проекта.</p>
+            </div>
+          </div>
+
+          <div class="calc-options" id="siteTypeOptions">
+            <label class="calc-option selected">
+              <input type="radio" name="siteType" value="landing" checked>
+              <span><strong>Лендинг</strong><small>Одностраничный сайт</small></span>
+              <b>↗</b>
+            </label>
+            <label class="calc-option">
+              <input type="radio" name="siteType" value="business">
+              <span><strong>Сайт компании</strong><small>Несколько разделов и страниц</small></span>
+              <b>↗</b>
+            </label>
+            <label class="calc-option">
+              <input type="radio" name="siteType" value="shop">
+              <span><strong>Интернет-магазин</strong><small>Каталог и карточки товаров</small></span>
+              <b>↗</b>
+            </label>
+            <label class="calc-option">
+              <input type="radio" name="siteType" value="custom">
+              <span><strong>Индивидуальный проект</strong><small>Особые функции и решения</small></span>
+              <b>↗</b>
+            </label>
+          </div>
+
+          <div class="calc-step">
+            <span class="calc-number">02</span>
+            <div>
+              <h3>Дополнительные возможности</h3>
+              <p>Отметьте то, что хотите добавить.</p>
+            </div>
+          </div>
+
+          <div class="calc-extras">
+            <label><input type="checkbox" value="animation"> <span>Продвинутые анимации</span></label>
+            <label><input type="checkbox" value="form"> <span>Форма заявок</span></label>
+            <label><input type="checkbox" value="catalog"> <span>Каталог товаров или услуг</span></label>
+            <label><input type="checkbox" value="booking"> <span>Онлайн-запись</span></label>
+          </div>
+
+          <div class="calc-step">
+            <span class="calc-number">03</span>
+            <div>
+              <h3>Количество страниц</h3>
+              <p>Выберите примерный объём проекта.</p>
+            </div>
+          </div>
+
+          <div class="page-counter">
+            <button type="button" id="pagesMinus" aria-label="Уменьшить количество страниц">−</button>
+            <strong id="pagesCount">1</strong>
+            <button type="button" id="pagesPlus" aria-label="Увеличить количество страниц">+</button>
+          </div>
+        </div>
+
+        <aside class="calculator-result">
+          <span class="eyebrow">ESTIMATED PROJECT PRICE</span>
+          <p>Предварительная стоимость</p>
+          <div class="calc-price" id="calcPrice">от 5 000 ₽</div>
+          <span class="calc-note">Итоговая стоимость зависит от сложности проекта.</span>
+          <button type="button" class="button button-light" id="useEstimate">Обсудить проект ↗</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section process-section" id="process">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">04 / HOW WE WORK</span>
+          <h2>От идеи до <span>результата.</span></h2>
+        </div>
+        <p>Прозрачный процесс разработки — вы понимаете, что происходит на каждом этапе.</p>
+      </div>
+
+      <div class="process-track">
+        <button class="process-step active" data-process="0"><span>01</span><strong>Заявка</strong><small>Знакомимся с задачей</small></button>
+        <button class="process-step" data-process="1"><span>02</span><strong>Обсуждение</strong><small>Согласуем детали</small></button>
+        <button class="process-step" data-process="2"><span>03</span><strong>Дизайн</strong><small>Создаём концепцию</small></button>
+        <button class="process-step" data-process="3"><span>04</span><strong>Разработка</strong><small>Собираем сайт</small></button>
+        <button class="process-step" data-process="4"><span>05</span><strong>Запуск</strong><small>Передаём результат</small></button>
+      </div>
+      <div class="process-description" id="processDescription">
+        <span>ЭТАП 01</span>
+        <p>Вы рассказываете о своей идее, а мы уточняем цели и задачи будущего сайта.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <span class="eyebrow">05 / ABOUT FORM</span>
+      <h2>Меньше шаблонов.<br><span>Больше характера.</span></h2>
+      <p>FORM Studio — независимая цифровая студия. Мы создаём сайты с вниманием к деталям, визуальному стилю и удобству использования.</p>
+      <div class="about-stats">
+        <div><strong>01</strong><span>Индивидуальный подход</span></div>
+        <div><strong>02</strong><span>Современный дизайн</span></div>
+        <div><strong>03</strong><span>Внимание к деталям</span></div>
+      </div>
+    </section>
+
+    <!-- SMART REQUEST -->
+    <section class="section request-section" id="request">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">06 / START A PROJECT</span>
+          <h2>Расскажите о своей <span>идее.</span></h2>
+        </div>
+        <p>Ответьте на несколько вопросов — мы подготовим основу для обсуждения проекта.</p>
+      </div>
+
+      <form class="request-form" id="requestForm">
+        <label class="form-field">
+          <span>Как вас зовут?</span>
+          <input type="text" id="clientName" placeholder="Ваше имя" required>
+        </label>
+
+        <label class="form-field">
+          <span>Что нужно создать?</span>
+          <select id="requestType" required>
+            <option value="">Выберите тип проекта</option>
+            <option>Лендинг</option>
+            <option>Сайт компании</option>
+            <option>Интернет-магазин</option>
+            <option>Индивидуальный проект</option>
+          </select>
+        </label>
+
+        <label class="form-field">
+          <span>Расскажите немного о проекте</span>
+          <textarea id="requestDetails" rows="4" placeholder="Какая у вас идея? Что должен уметь сайт?"></textarea>
+        </label>
+
+        <button class="button button-light" type="submit">Сформировать заявку ↗</button>
+        <p class="form-note" id="formMessage">После нажатия откроется Telegram с подготовленным сообщением.</p>
+      </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <span class="eyebrow">HAVE AN IDEA?</span>
+      <h2>Давайте создадим<br><span>что-то особенное.</span></h2>
+      <p>Расскажите о своей задаче — обсудим, каким может быть ваш сайт.</p>
+      <a href="https://t.me/bloozy9" target="_blank" rel="noopener noreferrer" class="button button-dark">Написать в Telegram ↗</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="logo">FORM<span>.</span></a>
+    <span>INDEPENDENT DIGITAL STUDIO · 2026</span>
+    <a href="https://t.me/bloozy9" target="_blank" rel="noopener noreferrer">@bloozy9 ↗</a>
+  </footer>
+
+  <!-- CASE MODAL -->
+  <div class="case-modal" id="caseModal" aria-hidden="true">
+    <div class="case-modal-backdrop" data-close-case></div>
+    <div class="case-modal-content" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+      <button class="case-close" type="button" data-close-case aria-label="Закрыть">✕</button>
+      <span class="eyebrow" id="caseCategory">PROJECT CASE</span>
+      <h2 id="caseTitle">Название проекта</h2>
+      <p id="caseDescription"></p>
+      <div class="case-details" id="caseDetails"></div>
+      <a href="#" id="caseVisit" class="button button-light" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
+    </div>
+  </div>
+
+
+  <!-- LIVING WALLPAPER -->
+  <div class="living-wallpaper" aria-hidden="true">
+    <div class="wallpaper-noise"></div>
+    <div class="wallpaper-grid"></div>
+    <div class="wallpaper-cloud cloud-one"></div>
+    <div class="wallpaper-cloud cloud-two"></div>
+    <div class="wallpaper-cloud cloud-three"></div>
+    <div class="wallpaper-orb orb-one"></div>
+    <div class="wallpaper-orb orb-two"></div>
+    <div class="wallpaper-light"></div>
+    <div class="wallpaper-vignette"></div>
+  </div>
+
+  <!-- SHOOTING STARS -->
+  <div class="shooting-stars" aria-hidden="true">
+    <span></span><span></span>
+    <span></span><span></span>
+    <span></span><span></span>
+    <span></span><span></span>
+  </div>
+<button class="back-to-top" id="backToTop" aria-label="Наверх">
+  ↑
+</button>
+</body>
+</html>
+

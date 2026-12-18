@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "NOCTRA-polish-addon",
+			"path": "../NOCTRA-polish-addon"
+		},
+		{
+			"name": "NOCTRA",
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "NOCTRA"
+	}
+}
