@@ -4304,16 +4304,27 @@ footer {
     height: 350px;
     min-height: 350px;
   }
-}@media (max-width: 650px) {
-  .hero-visual-orbit {
-    z-index: 3 !important;
+}/* MOBILE — ROUND ORBITS */
+@media (max-width: 650px) {
+  .hero-visual-orbit.orbit-one {
+    width: 250px;
+    height: 250px;
+  }
+
+  .hero-visual-orbit.orbit-two {
+    width: 285px;
+    height: 285px;
+  }
+
+  .hero-visual-orbit.orbit-three {
+    width: 220px;
+    height: 220px;
   }
 
   .hero-visual-object {
-    z-index: 2 !important;
+    z-index: 2;
   }
 }
-
 
 
 
