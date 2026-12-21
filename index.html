@@ -134,14 +134,16 @@
     <!-- WORKS -->
     <section class="section works" id="works">
       <div class="section-heading">
-        <div>
-          <span class="eyebrow">01 / SELECTED WORKS</span>
-          <h2>Избранные <span>проекты.</span></h2>
-        </div>
-        <p>Каждый проект — отдельная идея, собственный характер и визуальный язык.</p>
+        <div><span class="eyebrow">01 / SELECTED WORKS</span><h2>Два направления. <span>Одна студия.</span></h2></div>
+        <p>Создаём сайты и цифровые системы, которые помогают бизнесу работать удобнее и выглядеть сильнее.</p>
       </div>
-
-      <div class="projects-grid">
+      <div class="work-directions">
+        <a class="direction-card direction-websites" href="#websites"><span class="direction-index">W / 01</span><span class="direction-mark">W/</span><span class="direction-name">Websites</span><span class="direction-description">Сайты, бренды и цифровые впечатления</span><span class="direction-count">04 PROJECTS ↗</span></a>
+        <a class="direction-card direction-systems" href="#digital-systems"><span class="direction-index">DS / 02</span><span class="direction-mark">DS/</span><span class="direction-name">Digital Systems</span><span class="direction-description">Боты, автоматизация и инструменты для бизнеса</span><span class="direction-count">01 PROJECT ↗</span></a>
+      </div>
+      <div class="work-category" id="websites">
+        <div class="category-heading"><div><span class="eyebrow">01.1 / WEB DEVELOPMENT</span><h3>Websites<span>.</span></h3></div><p>От выразительных сайтов брендов до функциональных веб-проектов.</p></div>
+        <div class="projects-grid">
 
         <article class="project-card" data-project="sorrel">
           <a class="project-link" href="./Sorrel/index.html" target="_blank" rel="noopener noreferrer">
@@ -217,6 +219,23 @@
             </div>
             <button class="case-button" data-open-case="bigbro">О проекте ↗</button>
           </div>
+        </article>
+
+        </div>
+      </div>
+      <div class="work-category digital-systems-category" id="digital-systems">
+        <div class="category-heading"><div><span class="eyebrow">01.2 / BUSINESS AUTOMATION</span><h3>Digital Systems<span>.</span></h3></div><p>Цифровые инструменты, которые упрощают ежедневные процессы бизнеса.</p></div>
+        <article class="digital-system-card">
+          <div class="digital-system-visual"><div class="bot-window">
+            <div class="bot-window-top"><span class="bot-window-dot"></span><span>FORM BUSINESS BOT</span><span>TELEGRAM</span></div>
+            <div class="bot-brand">FORM<span>.</span></div><div class="bot-chat-label">FORM BARBER · BUSINESS ASSISTANT</div>
+            <div class="bot-message">Добро пожаловать в FORM Barber.</div><div class="bot-message bot-message-muted">Выберите нужный раздел:</div>
+            <div class="bot-actions"><span>Услуги</span><span>Запись</span><span>Контакты</span></div>
+            <div class="bot-admin"><span>ADMIN PANEL</span><strong>Заявки · Записи · Статистика</strong></div>
+          </div><span class="system-visual-index">PYTHON / AIOGRAM / SQLITE</span></div>
+          <div class="digital-system-info"><div><span class="eyebrow">TELEGRAM BOT / BUSINESS TOOL</span><h4>FORM Business Bot</h4>
+            <p>Демонстрационный Telegram-бот для барбершопа: каталог услуг, предварительная запись, заявки и панель администратора.</p>
+          </div><div class="system-tags"><span>Python</span><span>Aiogram</span><span>SQLite</span><span>Telegram API</span></div><span class="system-status">INDEPENDENT DEMO PROJECT</span></div>
         </article>
       </div>
     </section>
