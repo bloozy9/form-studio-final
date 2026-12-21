@@ -4383,3 +4383,34 @@ footer {
 .portfolio-category-page .projects-grid{margin-top:0}
 .portfolio-category-page .digital-system-card{margin-top:0}
 @media(max-width:650px){.portfolio-category-page{padding-top:120px}.portfolio-backline{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:30px}.portfolio-category-page .section-heading{margin-bottom:35px}}
+
+
+/* SUBTLE AMBIENT BACKGROUND — FORM STUDIO */
+body {
+  background-color: #08090b;
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(105, 128, 165, .105), transparent 34%),
+    radial-gradient(ellipse at 88% 42%, rgba(155, 132, 98, .075), transparent 32%),
+    radial-gradient(ellipse at 48% 92%, rgba(95, 112, 145, .07), transparent 38%),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    auto,
+    76px 76px,
+    76px 76px;
+  background-attachment: fixed;
+}
+
+@media (max-width: 650px) {
+  body {
+    background-attachment: scroll;
+    background-size:
+      auto,
+      auto,
+      auto,
+      58px 58px,
+      58px 58px;
+  }
+}
