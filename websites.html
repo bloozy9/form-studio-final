@@ -5,7 +5,17 @@
 <title>Websites — FORM Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script></head><body>
+<link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script>
+<style>
+.portfolio-filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 30px;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.1)}
+.portfolio-filter{display:inline-flex;align-items:center;gap:13px;padding:12px 16px;border:1px solid rgba(255,255,255,.13);border-radius:3px;background:rgba(255,255,255,.025);color:#a7aab2;font:11px var(--mono);letter-spacing:.04em;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.portfolio-filter span{color:#686e79;font-size:9px}
+.portfolio-filter:hover,.portfolio-filter.active{color:#08090b;background:#e8ebf0;border-color:#e8ebf0;transform:translateY(-2px)}
+.portfolio-filter.active span,.portfolio-filter:hover span{color:#5d626b}
+.projects-grid .project-card[hidden]{display:none!important}
+@media(max-width:650px){.portfolio-filters{gap:7px;margin:24px 0}.portfolio-filter{padding:10px 11px;font-size:10px;gap:8px}}
+</style>
+</head><body>
 <div class="living-wallpaper" aria-hidden="true"><div class="wallpaper-noise"></div><div class="wallpaper-grid"></div><div class="wallpaper-cloud cloud-one"></div><div class="wallpaper-cloud cloud-two"></div><div class="wallpaper-cloud cloud-three"></div><div class="wallpaper-orb orb-one"></div><div class="wallpaper-orb orb-two"></div><div class="wallpaper-light"></div><div class="wallpaper-vignette"></div></div>
   <header class="header">
     <a href="./index.html#home" class="logo">FORM<span>.</span></a>
@@ -22,9 +32,16 @@
     <a href="#calculator" class="header-cta">Обсудить проект <span>↗</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
   </header>
-<main class="portfolio-page"><section class="section works portfolio-category-page"><div class="portfolio-backline"><a href="./index.html#works" class="portfolio-back">← На главную</a><span class="eyebrow">FORM STUDIO / SELECTED WORKS</span></div><div class="section-heading"><div><span class="eyebrow">01 / WEB DEVELOPMENT</span><h2>Websites<span>.</span></h2></div><p>Сайты, бренды и цифровые впечатления. Каждый проект — отдельная визуальная история.</p></div><div class="projects-grid">
+<main class="portfolio-page"><section class="section works portfolio-category-page"><div class="portfolio-backline"><a href="./index.html#works" class="portfolio-back">← На главную</a><span class="eyebrow">FORM STUDIO / SELECTED WORKS</span></div><div class="section-heading"><div><span class="eyebrow">01 / WEB DEVELOPMENT</span><h2>Websites<span>.</span></h2></div><p>Сайты, бренды и цифровые впечатления. Каждый проект — отдельная визуальная история.</p></div><div class="portfolio-filters" role="group" aria-label="Категории проектов">
+<button class="portfolio-filter active" type="button" data-filter="all" aria-pressed="true">Все проекты <span>04</span></button>
+<button class="portfolio-filter" type="button" data-filter="coffee" aria-pressed="false">Кофейни <span>01</span></button>
+<button class="portfolio-filter" type="button" data-filter="detailing" aria-pressed="false">Детейлинг <span>01</span></button>
+<button class="portfolio-filter" type="button" data-filter="barber" aria-pressed="false">Барбершопы <span>02</span></button>
+<button class="portfolio-filter" type="button" data-filter="brand" aria-pressed="false">Бренды <span>01</span></button>
+</div>
+<div class="projects-grid">
 
-        <article class="project-card" data-project="sorrel">
+        <article class="project-card" data-project="sorrel" data-category="coffee">
           <a class="project-link" href="./Sorrel/index.html" target="_blank" rel="noopener noreferrer">
             <div class="project-image sorrel-image">
               <div class="project-overlay">
@@ -41,7 +58,7 @@
           </div>
         </article>
 
-        <article class="project-card" data-project="blackline">
+        <article class="project-card" data-project="blackline" data-category="barber">
           <a class="project-link" href="./BLACKLINE/index.html" target="_blank" rel="noopener noreferrer">
             <div class="project-image blackline-image">
               <div class="project-overlay">
@@ -57,7 +74,7 @@
         </article>
 
         <!-- NOCTRA -->
-        <article class="project-card" data-project="noctra">
+        <article class="project-card" data-project="noctra" data-category="brand">
           <a class="project-link" href="./NOCTRA/index.html" target="_blank" rel="noopener noreferrer">
             <div class="project-image noctra-image">
               <div class="project-overlay">
@@ -82,7 +99,7 @@
           </div>
         </article>
         <!-- BIG BRO -->
-        <article class="project-card" data-project="bigbro">
+        <article class="project-card" data-project="bigbro" data-category="barber">
           <a class="project-link" href="./BIG BRO/index.html" target="_blank" rel="noopener noreferrer">
             <div class="project-image bigbro-image">
               <div class="project-overlay">
@@ -115,4 +132,16 @@
 
 
 
+
+<script>
+(() => {
+ const filters=[...document.querySelectorAll('[data-filter]')];
+ const cards=[...document.querySelectorAll('.projects-grid [data-category]')];
+ filters.forEach(button=>button.addEventListener('click',()=>{
+  const selected=button.dataset.filter;
+  filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+  cards.forEach(card=>{card.hidden=selected!=='all'&&card.dataset.category!==selected;});
+ }));
+})();
+</script>
 <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button></body></html>
