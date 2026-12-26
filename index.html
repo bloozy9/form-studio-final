@@ -1,374 +1,249 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090b">
-  <meta name="description" content="FORM Studio — создание современных сайтов и цифровых решений.">
-  <title>FORM Studio — Digital Experience</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111210">
+  <title>ATELIER 01 — Architecture &amp; Interiors</title>
+  <meta name="description" content="Архитектура и интерьеры ATELIER 01. Четыре проекта и интерактивный макет дома в соснах. Концепция FORM Studio.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cormorant-cyrillic-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cormorant-cyrillic-italic.woff2">
+  <link rel="stylesheet" href="style.css">
+  <script>if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("booting");</script>
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="script.js"></script>
 </head>
-
 <body>
-
- <div class="ambient-sphere">
-  <div class="sphere-core"></div>
-  <div class="sphere-ring sphere-ring-one"></div>
-  <div class="sphere-ring sphere-ring-two"></div>
-  <div class="sphere-shine"></div>
-</div> <div class="ambient-scene" id="ambientScene">
-    <div class="ambient-glow one"></div>
-    <div class="ambient-glow two"></div>
-    <div class="ambient-device">
-      <div class="ambient-reflection"></div>
-      <div class="device-camera"></div>
-      <div class="device-screen-content">
-        <div class="device-topline">
-          <span>FORM STUDIO</span><span>2026</span>
-        </div>
-        <div class="device-logo">FORM.</div>
-        <div class="device-caption">
-          DIGITAL DESIGN<br>
-          CREATIVE DEVELOPMENT
-        </div>
-        <div class="device-bottomline">
-          <span>DESIGNED TO IMPRESS</span><span>01 — 05</span>
-        </div>
-      </div>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="monogram" viewBox="0 0 52 42">
+      <path d="M1 40 22 2h7L8 40H1Zm13 0L32 8l18 32h-7L32 20 21 40h-7Zm11 0 7-13 7 13h-5l-2-4-2 4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  </svg>
+  <a href="#main" class="skip">К содержанию</a>
+  <div class="loader" aria-hidden="true">
+    <div class="load-inner">
+      <svg class="load-mark"><use href="#monogram"/></svg>
+      <div class="load-word"><span>ATELIER</span> <span>01</span></div>
+      <div class="load-scale"><i></i></div>
+      <div class="load-meta micro"><span>Architecture &amp; Interiors</span><span id="percent">00%</span></div>
     </div>
   </div>
-
-  <header class="header">
-    <a href="#home" class="logo">FORM<span>.</span></a>
-
-    <nav class="nav" id="nav">
-      <a href="#works">Работы</a>
-      <a href="#services">Услуги</a>
-      <a href="#calculator">Стоимость</a>
-      <a href="#process">Процесс</a>
-      <a href="#about">О студии</a>
-      <a href="#contact">Контакты</a>
-    </nav>
-
-    <a href="#calculator" class="header-cta">Обсудить проект <span>↗</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  <header id="header">
+    <div class="wrap head-row">
+      <a class="brand" href="#home" aria-label="Atelier 01, на главную"><svg aria-hidden="true"><use href="#monogram"/></svg>ATELIER <span>01</span></a>
+      <nav class="head-links" aria-label="Основное меню">
+        <a href="#projects">Проекты</a><a href="#expertise">Направления</a><a href="#model">3D-макет</a><a href="#studio">О бюро</a>
+      </nav>
+      <div class="head-end">
+        <a class="inquiry" href="#contact">Обсудить проект</a>
+        <button class="burger" aria-controls="menu" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
+      </div>
+    </div>
   </header>
-
-  <main>
-
-   
-<!-- HERO -->
-<section class="hero hero-v2" id="home">
-  <div class="shooting-stars">
-  <span></span><span></span>
-  <span></span><span></span>
-  <span></span><span></span>
-  <span></span><span></span>
-</div>
-  <div class="hero-top">
-    <span class="eyebrow">INDEPENDENT DIGITAL STUDIO</span>
-    <span class="hero-index">EST. 2026 / 001</span>
-  </div>
-
-  <div class="hero-v2-content">
-    <div class="hero-v2-copy">
-      <div class="hero-status">
-        <span class="status-dot"></span>
-        DIGITAL DESIGN & DEVELOPMENT
+  <dialog id="menu" aria-label="Навигация по сайту">
+    <div class="menu-body">
+      <div class="wrap head-row">
+        <a class="brand" href="#home"><svg aria-hidden="true"><use href="#monogram"/></svg>ATELIER <span>01</span></a>
+        <button class="close" autofocus aria-label="Закрыть меню"><svg><use href="#cross"/></svg></button>
       </div>
-
-      <h1>
-        Создаём<br>
-        цифровую<br>
-        <span class="hero-outline">форму.</span>
-      </h1>
-
-      <p class="hero-description">
-        Разрабатываем сайты с характером.
-        Продуманный дизайн, современные технологии
-        и внимание к каждой детали.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#works" class="button button-light">
-          Смотреть проекты <span>↗</span>
-        </a>
-        <a href="#calculator" class="button button-outline">
-          Обсудить проект
-        </a>
+      <div class="wrap menu-main">
+        <nav aria-label="Все разделы">
+          <a href="#philosophy">Подход</a>
+          <a href="#projects">Проекты</a>
+          <a href="#expertise">Направления</a>
+          <a href="#model">3D-макет</a>
+          <a href="#studio">О бюро</a>
+          <a href="#contact">Обсудить проект</a>
+        </nav>
+        <img src="assets/stairs.webp" alt="" loading="lazy">
       </div>
     </div>
-
-    <div class="hero-v2-visual">
-    <div class="hero-visual-orbit orbit-one"></div>
-<div class="hero-visual-orbit orbit-two"></div>
-<div class="hero-visual-orbit orbit-three"></div>
-
-      <div class="hero-visual-object">
-        <div class="visual-object-inner">
-          <span class="visual-object-label">F / 001</span>
-          <span class="visual-object-symbol">F</span>
-          <span class="visual-object-caption">FORM STUDIO</span>
+  </dialog>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="main-title" aria-roledescription="Карусель">
+      <div class="hero-scene">
+        <div class="slide active"><img src="assets/hero.webp" alt="Вилла со стеклянным фасадом среди сосен на закате" fetchpriority="high"></div>
+        <div class="slide" aria-hidden="true"><img src="assets/flat.webp" alt="Светлая гостиная с высокими окнами" loading="lazy"></div>
+        <div class="slide" aria-hidden="true"><img src="assets/shore.webp" alt="Тёмный деревянный дом на скалистом берегу" loading="lazy"></div>
+        <div class="slide" aria-hidden="true"><img src="assets/art.webp" alt="Выставочный зал со скульптурой и верхним светом" loading="lazy"></div>
+      </div>
+      <div class="wrap hero-text">
+        <p class="micro eyebrow">Architecture &amp; Interiors</p>
+        <h1 id="main-title"><span>Пространства,</span> <span>в которых хочется</span> <span><em>остаться</em></span></h1>
+      </div>
+      <div class="wrap hero-tools">
+        <a class="scroll-link" href="#philosophy" aria-label="Прокрутить к разделу «Подход»">
+          <span class="scroll-sign" aria-hidden="true"><i></i></span>
+          <span class="micro">Листайте вниз</span>
+        </a>
+        <div class="sequence" aria-hidden="true"><span id="index">01</span><i></i><span>04</span></div>
+        <div class="hero-select">
+          <div aria-live="polite" aria-atomic="true"><button id="heroProject" aria-haspopup="dialog"><span>Дом в соснах</span><small>Репино, 2025</small></button></div>
+          <button class="circle prev" data-dir="-1" aria-label="Предыдущий проект"><svg><use href="#chevron"/></svg></button>
+          <button class="circle" data-dir="1" aria-label="Следующий проект"><svg><use href="#chevron"/></svg></button>
         </div>
-      </div>
-
-      </div>
-
-      <div class="hero-visual-index">DESIGNED TO IMPRESS · 2026</div>
-    </div>
-  </div>
-
-  <div class="hero-bottom">
-    <span>SCROLL TO EXPLORE ↓</span>
-    <span>DESIGNED WITH PURPOSE</span>
-  </div>
-</section>
-
-
-    <!-- WORKS -->
-    <section class="section works" id="works">
-      <div class="section-heading">
-        <div><span class="eyebrow">01 / SELECTED WORKS</span><h2>Два направления. <span>Одна студия.</span></h2></div>
-        <p>Создаём сайты и цифровые системы, которые помогают бизнесу работать удобнее и выглядеть сильнее.</p>
-      </div>
-      <div class="work-directions">
-        <a class="direction-card direction-websites" href="./websites.html"><span class="direction-index">W / 01</span><span class="direction-mark">W/</span><span class="direction-name">Websites</span><span class="direction-description">Сайты, бренды и цифровые впечатления</span><span class="direction-count">06 PROJECTS ↗</span></a>
-        <a class="direction-card direction-systems" href="./digital-systems.html"><span class="direction-index">DS / 02</span><span class="direction-mark">DS/</span><span class="direction-name">Digital Systems</span><span class="direction-description">Боты, автоматизация и инструменты для бизнеса</span><span class="direction-count">01 PROJECT ↗</span></a>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="section services" id="services">
-      <div class="section-heading">
+    <section class="paper approach" id="philosophy" aria-labelledby="approach-title">
+      <div class="wrap approach-layout">
+        <p class="micro tag">Подход</p>
+        <h2 class="heading" id="approach-title" data-split>Начинаем<br> <em>со света.</em></h2>
+        <figure class="frame"><img src="assets/stairs.webp" alt="Граница света и тени на каменной лестнице" loading="lazy"></figure>
+        <div class="note" data-rise>
+          <p>Прежде чем начертить первую стену, мы проводим на участке целый день. Смотрим, куда ложится утренняя тень, откуда видны верхушки деревьев и где дольше всего держится вечернее солнце.</p>
+          <p>Так появляется план. Стол оказывается у восточного окна, коридор заканчивается видом на сад, а у лестницы остаётся место для скамьи.</p>
+          <a href="#studio" class="text-link">О нашем бюро</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="paper projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-top">
+          <p class="micro tag">Портфолио</p>
+          <h2 class="heading" id="projects-title" data-split>Избранные <em>проекты</em></h2>
+        </div>
+        <div class="project-grid">
+          <button class="project" data-project="0" aria-haspopup="dialog">
+            <span class="frame"><img src="assets/pine.webp" alt="Тёплый свет в доме у соснового леса" loading="lazy"><span class="view">Смотреть</span></span>
+            <span class="caption"><span>Дом в соснах</span><small>Частная резиденция · Репино</small><span class="year">2025</span></span>
+          </button>
+          <button class="project" data-project="1" aria-haspopup="dialog">
+            <span class="frame"><img src="assets/interior.webp" alt="Гостиная с тёплой штукатуркой и низкой мебелью" loading="lazy"><span class="view">Смотреть</span></span>
+            <span class="caption"><span>Тихий этаж</span><small>Интерьер · Москва</small><span class="year">2024</span></span>
+          </button>
+          <button class="project" data-project="2" aria-haspopup="dialog">
+            <span class="frame"><img src="assets/lake.webp" alt="Деревянный дом над водой" loading="lazy"><span class="view">Смотреть</span></span>
+            <span class="caption"><span>Берег Ладоги</span><small>Загородный дом · Карелия</small><span class="year">2025</span></span>
+          </button>
+          <button class="project" data-project="3" aria-haspopup="dialog">
+            <span class="frame"><img src="assets/gallery.webp" alt="Арка в стене из травертина в зале галереи" loading="lazy"><span class="view">Смотреть</span></span>
+            <span class="caption"><span>Галерея «Проём»</span><small>Арт-пространство · Санкт-Петербург</small><span class="year">2026</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="expertise" id="expertise" aria-labelledby="expert-title">
+      <div class="wrap expertise-layout">
+        <h2 class="heading" id="expert-title" data-split>Направления</h2>
+        <div class="expert-photo frame"><img src="assets/gallery-out.webp" alt="" loading="lazy"></div>
+        <div class="expert-list">
+          <details open name="expert">
+            <summary>Архитектурное проектирование</summary>
+            <p>Изучаем участок, проверяем ориентацию дома по солнцу и делаем несколько объёмных макетов. Для выбранного варианта готовим планы, разрезы и рабочие чертежи.</p>
+          </details>
+          <details name="expert">
+            <summary>Дизайн интерьеров</summary>
+            <p>Собираем интерьер вокруг привычек жильцов. Проверяем планировку в масштабе, рисуем мебель, подбираем материалы и моделируем вечернее освещение.</p>
+          </details>
+          <details name="expert">
+            <summary>Частные резиденции</summary>
+            <p>Проектируем дом, сад и малые постройки вместе. Продумываем, как пройти с террасы к воде и где летом поставить большой стол в тени.</p>
+          </details>
+          <details name="expert">
+            <summary>Коммерческие пространства</summary>
+            <p>Для галерей, магазинов и небольших отелей создаём маршрут гостя и отдельную схему работы команды. Прорабатываем акустику, свет и детали, которые выдержат ежедневный поток людей.</p>
+          </details>
+          <details name="expert">
+            <summary>Авторское сопровождение</summary>
+            <p>На стройке проверяем ключевые узлы, смотрим образцы при естественном свете и корректируем чертежи вместе с подрядчиками. Фиксируем решения в журнале выездов.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" aria-labelledby="model-title">
+      <div class="model-stage">
+        <div class="wrap model-intro">
+          <div><p class="micro eyebrow">Интерактивный макет</p><h2 class="heading" id="model-title">Дом в <em>соснах</em></h2></div>
+          <a class="text-link" href="#studio">Пропустить макет</a>
+        </div>
+        <div class="model-view" role="group" aria-label="Вращение макета">
+          <canvas id="maquette" tabindex="0" aria-label="Трёхмерная модель дома. Перетаскивайте по горизонтали или используйте стрелки влево и вправо для вращения. Home вернёт исходный ракурс."></canvas>
+          <button class="circle prev turn" data-turn="-1" aria-label="Повернуть влево"><svg><use href="#chevron"/></svg></button>
+          <button class="circle turn" data-turn="1" aria-label="Повернуть вправо"><svg><use href="#chevron"/></svg></button>
+        </div>
+        <div class="wrap model-footer">
+          <div class="stages" role="group" aria-label="Этапы сборки здания">
+            <button aria-pressed="true">Основание</button>
+            <button aria-pressed="false">Первый этаж</button>
+            <button aria-pressed="false">Второй этаж</button>
+            <button aria-pressed="false">Кровля</button>
+          </div>
+          <div class="stage-info"><p id="stageNote">Каменная платформа соединяет террасу и бассейн.</p><div class="model-actions"><button class="explode text-link" aria-pressed="false">Раздвинуть этажи</button><button class="reset text-link">Сбросить ракурс</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper studio" id="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-layout">
+        <p class="micro tag">О бюро</p>
+        <h2 class="heading" id="studio-title" data-split>За одним <em>столом</em></h2>
+        <figure class="frame"><img src="assets/atelier.webp" alt="Макет дома и рабочие чертежи на столе в мастерской" loading="lazy"></figure>
+        <div class="story" data-rise>
+          <p class="lead">История ATELIER 01 началась с мастерской на Петроградской стороне и одного большого стола.</p>
+          <p>За ним архитектор и дизайнер интерьеров работали над первым домом. Рядом с планом участка лежали образцы дерева и эскизы ручек. Если менялась высота окна, приходилось заново думать о положении кресла.</p>
+          <p>Этот способ работы остался с нами. Мы собираемся у физического макета, меняем его прямо на встрече и только потом переносим решения в чертежи.</p>
+          <div class="material frame"><img src="assets/pine-in.webp" loading="lazy" alt="Вид из гостиной в сосновый лес"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
         <div>
-          <span class="eyebrow">02 / WHAT WE DO</span>
-          <h2>Создаём цифровое <span>пространство.</span></h2>
+          <p class="tag micro">Контакты</p>
+          <h2 class="heading" id="contact-title" data-split>Обсудим<br> <em>проект?</em></h2>
+          <p class="demo">Это концепт вымышленного бюро. Форма подготовит текст заявки на вашем устройстве. Данные никуда не отправляются.</p>
+          <a class="text-link" href="https://t.me/bloozy9" target="_blank" rel="noopener">Связаться с FORM Studio в Telegram</a>
         </div>
-        <p>От первой идеи до готового сайта, который работает на ваш бизнес.</p>
-      </div>
-
-      <div class="services-list">
-        <div class="service"><span>01</span><h3>Разработка сайтов</h3><p>Современные сайты для бизнеса и личных проектов.</p><span>↗</span></div>
-        <div class="service"><span>02</span><h3>Дизайн интерфейсов</h3><p>Продуманный внешний вид и удобное взаимодействие.</p><span>↗</span></div>
-        <div class="service"><span>03</span><h3>Адаптация под устройства</h3><p>Корректная работа на смартфонах, планшетах и компьютерах.</p><span>↗</span></div>
-        <div class="service"><span>04</span><h3>Интерактивные функции</h3><p>Анимации, формы, калькуляторы и другие возможности.</p><span>↗</span></div>
+        <form id="brief" data-rise>
+          <label>Имя<input name="name" autocomplete="name" required minlength="2" maxlength="70" placeholder="Как к вам обращаться?" aria-describedby="name-error"><small id="name-error"></small></label>
+          <label>Электронная почта<input type="email" name="email" autocomplete="email" maxlength="160" placeholder="name@example.com" required aria-describedby="email-error"><small id="email-error"></small></label>
+          <label>Задача<textarea name="message" rows="3" required minlength="10" maxlength="1600" placeholder="Что вы хотите спроектировать и где?" aria-describedby="message-error"></textarea><small id="message-error"></small></label>
+          <button class="prepare" type="submit">Подготовить заявку</button>
+          <div class="result" hidden>
+            <p role="status" id="feedback"></p>
+            <textarea class="draft" aria-label="Текст заявки" rows="5" readonly></textarea>
+            <button type="button" class="text-link" id="copy">Скопировать текст</button>
+          </div>
+        </form>
       </div>
     </section>
-
-    <!-- CALCULATOR -->
-    <section class="section calculator-section" id="calculator">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">03 / PROJECT ESTIMATE</span>
-          <h2>Рассчитаем ваш <span>проект.</span></h2>
-        </div>
-        <p>Выберите необходимые параметры и получите предварительную оценку.</p>
-      </div>
-
-      <div class="calculator-layout">
-        <div class="calculator-panel">
-          <div class="calc-step">
-            <span class="calc-number">01</span>
-            <div>
-              <h3>Какой сайт вам нужен?</h3>
-              <p>Выберите формат будущего проекта.</p>
-            </div>
-          </div>
-
-          <div class="calc-options" id="siteTypeOptions">
-            <label class="calc-option selected">
-              <input type="radio" name="siteType" value="landing" checked>
-              <span><strong>Лендинг</strong><small>Одностраничный сайт</small></span>
-              <b>↗</b>
-            </label>
-            <label class="calc-option">
-              <input type="radio" name="siteType" value="business">
-              <span><strong>Сайт компании</strong><small>Несколько разделов и страниц</small></span>
-              <b>↗</b>
-            </label>
-            <label class="calc-option">
-              <input type="radio" name="siteType" value="shop">
-              <span><strong>Интернет-магазин</strong><small>Каталог и карточки товаров</small></span>
-              <b>↗</b>
-            </label>
-            <label class="calc-option">
-              <input type="radio" name="siteType" value="custom">
-              <span><strong>Индивидуальный проект</strong><small>Особые функции и решения</small></span>
-              <b>↗</b>
-            </label>
-          </div>
-
-          <div class="calc-step">
-            <span class="calc-number">02</span>
-            <div>
-              <h3>Дополнительные возможности</h3>
-              <p>Отметьте то, что хотите добавить.</p>
-            </div>
-          </div>
-
-          <div class="calc-extras">
-            <label><input type="checkbox" value="animation"> <span>Продвинутые анимации</span></label>
-            <label><input type="checkbox" value="form"> <span>Форма заявок</span></label>
-            <label><input type="checkbox" value="catalog"> <span>Каталог товаров или услуг</span></label>
-            <label><input type="checkbox" value="booking"> <span>Онлайн-запись</span></label>
-          </div>
-
-          <div class="calc-step">
-            <span class="calc-number">03</span>
-            <div>
-              <h3>Количество страниц</h3>
-              <p>Выберите примерный объём проекта.</p>
-            </div>
-          </div>
-
-          <div class="page-counter">
-            <button type="button" id="pagesMinus" aria-label="Уменьшить количество страниц">−</button>
-            <strong id="pagesCount">1</strong>
-            <button type="button" id="pagesPlus" aria-label="Увеличить количество страниц">+</button>
-          </div>
-        </div>
-
-        <aside class="calculator-result">
-          <span class="eyebrow">ESTIMATED PROJECT PRICE</span>
-          <p>Предварительная стоимость</p>
-          <div class="calc-price" id="calcPrice">от 5 000 ₽</div>
-          <span class="calc-note">Итоговая стоимость зависит от сложности проекта.</span>
-          <button type="button" class="button button-light" id="useEstimate">Обсудить проект ↗</button>
-        </aside>
-      </div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="section process-section" id="process">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">04 / HOW WE WORK</span>
-          <h2>От идеи до <span>результата.</span></h2>
-        </div>
-        <p>Прозрачный процесс разработки — вы понимаете, что происходит на каждом этапе.</p>
-      </div>
-
-      <div class="process-track">
-        <button class="process-step active" data-process="0"><span>01</span><strong>Заявка</strong><small>Знакомимся с задачей</small></button>
-        <button class="process-step" data-process="1"><span>02</span><strong>Обсуждение</strong><small>Согласуем детали</small></button>
-        <button class="process-step" data-process="2"><span>03</span><strong>Дизайн</strong><small>Создаём концепцию</small></button>
-        <button class="process-step" data-process="3"><span>04</span><strong>Разработка</strong><small>Собираем сайт</small></button>
-        <button class="process-step" data-process="4"><span>05</span><strong>Запуск</strong><small>Передаём результат</small></button>
-      </div>
-      <div class="process-description" id="processDescription">
-        <span>ЭТАП 01</span>
-        <p>Вы рассказываете о своей идее, а мы уточняем цели и задачи будущего сайта.</p>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section about" id="about">
-      <span class="eyebrow">05 / ABOUT FORM</span>
-      <h2>Меньше шаблонов.<br><span>Больше характера.</span></h2>
-      <p>FORM Studio — независимая цифровая студия. Мы создаём сайты с вниманием к деталям, визуальному стилю и удобству использования.</p>
-      <div class="about-stats">
-        <div><strong>01</strong><span>Индивидуальный подход</span></div>
-        <div><strong>02</strong><span>Современный дизайн</span></div>
-        <div><strong>03</strong><span>Внимание к деталям</span></div>
-      </div>
-    </section>
-
-    <!-- SMART REQUEST -->
-    <section class="section request-section" id="request">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">06 / START A PROJECT</span>
-          <h2>Расскажите о своей <span>идее.</span></h2>
-        </div>
-        <p>Ответьте на несколько вопросов — мы подготовим основу для обсуждения проекта.</p>
-      </div>
-
-      <form class="request-form" id="requestForm">
-        <label class="form-field">
-          <span>Как вас зовут?</span>
-          <input type="text" id="clientName" placeholder="Ваше имя" required>
-        </label>
-
-        <label class="form-field">
-          <span>Что нужно создать?</span>
-          <select id="requestType" required>
-            <option value="">Выберите тип проекта</option>
-            <option>Лендинг</option>
-            <option>Сайт компании</option>
-            <option>Интернет-магазин</option>
-            <option>Индивидуальный проект</option>
-          </select>
-        </label>
-
-        <label class="form-field">
-          <span>Расскажите немного о проекте</span>
-          <textarea id="requestDetails" rows="4" placeholder="Какая у вас идея? Что должен уметь сайт?"></textarea>
-        </label>
-
-        <button class="button button-light" type="submit">Сформировать заявку ↗</button>
-        <p class="form-note" id="formMessage">После нажатия откроется Telegram с подготовленным сообщением.</p>
-      </form>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <span class="eyebrow">HAVE AN IDEA?</span>
-      <h2>Давайте создадим<br><span>что-то особенное.</span></h2>
-      <p>Расскажите о своей задаче — обсудим, каким может быть ваш сайт.</p>
-      <a href="https://t.me/bloozy9" target="_blank" rel="noopener noreferrer" class="button button-dark">Написать в Telegram ↗</a>
-    </section>
-
   </main>
-
-  <footer class="footer">
-    <a href="#home" class="logo">FORM<span>.</span></a>
-    <span>INDEPENDENT DIGITAL STUDIO · 2026</span>
-    <a href="https://t.me/bloozy9" target="_blank" rel="noopener noreferrer">@bloozy9 ↗</a>
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="brand" href="#home" aria-label="Atelier 01, наверх"><svg aria-hidden="true"><use href="#monogram"/></svg>ATELIER <span>01</span></a>
+        <nav aria-label="Ссылки в подвале"><a href="#projects">Проекты</a><a href="#expertise">Направления</a><a href="#model">3D-макет</a><a href="#studio">О бюро</a></nav>
+        <a href="#home" class="text-link">Наверх</a>
+      </div>
+      <div class="footer-row bottom"><a href="https://bloozy9.github.io/form-studio-final/" target="_blank" rel="noopener">Concept website by FORM Studio</a><a href="https://t.me/bloozy9" target="_blank" rel="noopener">Telegram · @bloozy9</a></div>
+    </div>
   </footer>
 
-  <!-- CASE MODAL -->
-  <div class="case-modal" id="caseModal" aria-hidden="true">
-    <div class="case-modal-backdrop" data-close-case></div>
-    <div class="case-modal-content" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
-      <button class="case-close" type="button" data-close-case aria-label="Закрыть">✕</button>
-      <span class="eyebrow" id="caseCategory">PROJECT CASE</span>
-      <h2 id="caseTitle">Название проекта</h2>
-      <p id="caseDescription"></p>
-      <div class="case-details" id="caseDetails"></div>
-      <a href="#" id="caseVisit" class="button button-light" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
-    </div>
-  </div>
-
-
-  <!-- LIVING WALLPAPER -->
-  <div class="living-wallpaper" aria-hidden="true">
-    <div class="wallpaper-noise"></div>
-    <div class="wallpaper-grid"></div>
-    <div class="wallpaper-cloud cloud-one"></div>
-    <div class="wallpaper-cloud cloud-two"></div>
-    <div class="wallpaper-cloud cloud-three"></div>
-    <div class="wallpaper-orb orb-one"></div>
-    <div class="wallpaper-orb orb-two"></div>
-    <div class="wallpaper-light"></div>
-    <div class="wallpaper-vignette"></div>
-  </div>
-
-  <!-- SHOOTING STARS -->
-  <div class="shooting-stars" aria-hidden="true">
-    <span></span><span></span>
-    <span></span><span></span>
-    <span></span><span></span>
-    <span></span><span></span>
-  </div>
-<button class="back-to-top" id="backToTop" aria-label="Наверх">
-  ↑
-</button>
+  <dialog id="case" aria-labelledby="caseTitle">
+    <button class="circle close" aria-label="Закрыть проект" autofocus><svg><use href="#cross"/></svg></button>
+    <article>
+      <div class="case-hero"><img class="case-main" alt=""><h2 class="heading" id="caseTitle"></h2></div>
+      <div class="wrap case-copy">
+        <dl></dl>
+        <div><p class="lead"></p><p class="description"></p></div>
+      </div>
+      <figure class="wrap"><img class="case-second" alt=""><figcaption></figcaption></figure>
+      <div class="wrap case-end">
+        <a href="#contact" class="text-link">Обсудить похожий проект</a>
+        <button class="next-case">Следующий проект <em></em></button>
+      </div>
+    </article>
+  </dialog>
 </body>
 </html>
-
