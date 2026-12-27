@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VERA — Клубный дом</title><meta name="theme-color" content="#302920"><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head>
+<body><main>
+<section id="home" class="hero slider">
+<img class="on" src="../assets/flat.webp" fetchpriority="high" alt="Гостиная с панорамными окнами"><img src="../assets/gallery-out.webp" alt="Входная арка"><img src="../assets/interior.webp" alt="Светлый интерьер">
+<header><a href="#home" class="brand"><svg viewBox="0 0 42 38" fill="none" stroke="currentColor"><path d="M1 1L21 37 41 1H29L21 16 13 1ZM8 1L21 25 34 1M13 1L26 27"/></svg>VERA</a><nav><a href="#about">О доме</a><a href="#choose">Квартиры</a><a href="#gallery">Галерея</a></nav><button id="saved">♡　Избранное (<span id="count">0</span>)</button></header>
+<div class="intro"><small>Клубный дом　 /　 Москва</small><h1>VERA</h1><p>Тишина в ритме города</p><a class="cta" href="#choose">Выбрать квартиру <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"><path d="M3 3L17 17M4 17H17V4"/></svg></a></div>
+<div class="bar"><small>01　 /　 03</small><i></i><button aria-label="Предыдущий кадр">←</button><button aria-label="Следующий кадр">→</button></div></section>
+<section id="about" class="pair pad"><div><small>01　 /　 О доме</small><h2>Свет задаёт<br><em>ритм дня</em></h2><p>Утром солнце ложится на обеденный стол. К вечеру уходит за крыши, оставляя на стенах тёплые полосы света. Мы расположили окна так, чтобы из гостиной можно было наблюдать, как меняется город.</p>
+<div class="facts"><div>8<small>этажей</small></div><div>24<small>квартиры</small></div><div>42–96<small>м²</small></div></div></div><img loading="lazy" src="../assets/stairs.webp" alt="Ритм лестничного марша"></section>
+<section id="choose" class="pad"><small>02　 /　 Выбор квартиры</small><h2>Ваш этаж</h2>
+<div class="pair"><div class="model"><div class="level"><button aria-label="Этаж ниже">−</button><output></output><button aria-label="Этаж выше">+</button></div>
+<svg id="house" viewBox="-250 -250 500 500" aria-hidden="true"></svg>
+<label>Поворот дома <input type="range" min="-70" max="70" value="-32"></label></div>
+<div class="plan"><div id="types" aria-label="Число комнат"><button>1 комната</button><button>2 комнаты</button><button>3 комнаты</button></div>
+<div aria-live="polite"><h3></h3><b id="price"></b></div>
+<svg id="scheme" viewBox="0 0 360 224" role="img" aria-label="Условная планировка"></svg><small>Условная схема　 /　 вид сверху</small>
+<button class="cta" id="like"></button></div></div>
+<p class="note">Концепт жилого дома. Все квартиры, схемы и цены вымышлены. Продажи не ведутся.</p></section>
+<section id="gallery" class="pad"><small>03　 /　 Галерея</small><h2>Внутри дома</h2><div class="slider gallery"><img class="on" loading="lazy" src="../assets/interior.webp" alt="Гостиная"><img loading="lazy" src="../assets/art.webp" alt="Галерея с арками"><img loading="lazy" src="../assets/flat.webp" alt="Окна с видом на город"><div class="bar"><small>01　 /　 03</small><i></i><button aria-label="Предыдущее фото">←</button><button aria-label="Следующее фото">→</button></div></div></section>
+</main><footer><a class="brand" href="#home">VERA ↑</a><a href="../index.html#works">Concept by FORM Studio ↗</a></footer>
+<dialog aria-labelledby="favTitle"><button class="close" aria-label="Закрыть">×</button><h3 id="favTitle">Избранное</h3><div id="list"></div></dialog></body></html>

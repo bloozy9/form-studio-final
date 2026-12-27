@@ -276,6 +276,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)});
 Object.assign(cases,{
+ vera:{title:'VERA',category:'Real estate / 3D',url:'./VERA/index.html',description:'Концепт сайта клубного дома. Поверните дом, выберите этаж на фасаде и сравните планировки квартир.',details:[['Задача','Помочь выбрать квартиру'],['Фокус','Интерактивная модель и избранное']]},
  atelier:{title:'ATELIER 01',category:'Architecture / Web design',url:'./ATELIER-01/index.html',description:'Портфолио архитектурного бюро. Полноэкранные фотографии сменяются чертежами и интерактивным макетом.',details:[['Задача','Показать пространство в деталях'],['Фокус','Галерея и 3D-макет']]},
  obsidian:{title:'OBSIDIAN',category:'Detailing / Web design',url:'./OBSIDIAN/index.html',description:'Сайт детейлинг-студии. Посетитель знакомится с видами защиты кузова и выбирает комплекс работ для своего автомобиля.',details:[['Задача','Объяснить различия услуг'],['Фокус','Фотографии и подбор ухода']]}
 });
