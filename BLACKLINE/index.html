@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
         </h1>
 
         <div class="hero-bottom reveal">
-          <p>Не просто стрижка.<br>Образ, который говорит за тебя.</p>
+          <p>Стрижки, бритьё и уход за бородой.<br>Выбери мастера и время.</p>
           <button class="primary-button" data-open="booking">
             ЗАПИСАТЬСЯ <span>↗</span>
           </button>
@@ -307,7 +307,7 @@
             </select>
           </label>
           <label>ДАТА<input type="date" name="date" id="bookingDate" required></label>
-          <button class="primary-button submit-button" type="submit">ПОДТВЕРДИТЬ ЗАПИСЬ <span>↗</span></button>
+          <fieldset id="times"><legend>ВРЕМЯ · ДЕМО</legend><div></div></fieldset><output id="bookingRecap" aria-live="polite"></output><button class="primary-button submit-button" type="submit">ПРОВЕРИТЬ ЗАПИСЬ <span>↗</span></button>
           <p class="form-message" id="formMessage" aria-live="polite"></p>
         </form>
       </section>
@@ -321,7 +321,8 @@
     <img src="" alt="Увеличенная фотография" id="modalImage">
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 
 </body>
 </html>
+

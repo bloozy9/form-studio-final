@@ -1985,3 +1985,35 @@ a {
 .outline-button:hover::after {
   transform: translateX(110%);
 }
+/* BLACKLINE / cut */
+:root{--accent:#de392a;--accent-light:#ff6149;--bg:#0e0e0e;--surface:#161616}
+.hero-image{opacity:.94;filter:grayscale(1) contrast(1.2);animation:cutZoom 14s ease-out both}
+@keyframes cutZoom{from{transform:scale(1.17);clip-path:inset(0 0 0 18%)}to{transform:scale(1);clip-path:inset(0)}}
+.hero-shade{background:linear-gradient(90deg,#090909eb,#1115 67%,transparent),linear-gradient(0deg,#090909bb,transparent 65%)}
+.hero-stamp{display:none}
+.hero-title{font-size:min(9.4vw,144px);letter-spacing:-.05em;line-height:1.04}
+.title-outline{-webkit-text-stroke:1.5px currentColor;color:#fff; -webkit-text-fill-color:transparent}
+.hero-kicker{border-left:4px solid var(--accent);padding-left:14px}
+.hero-kicker .red-dot{display:none}
+.hero-bottom p{font-size:16px;line-height:1.5;color:#ddd}
+.primary-button{background:#d53323;color:white;border:0;border-radius:0;min-height:54px}
+.primary-button:hover{background:#f5eee4;color:#121212}
+.panel-section.active{animation:panelIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(25px)}}
+#times{border:0;min-width:0;padding:0}
+#times legend{font:600 11px Arial;letter-spacing:.14em;color:#bbb;margin-bottom:12px}
+#times div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#times label{position:relative;cursor:pointer;display:block;margin:0}
+#times input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+#times span{display:block;text-align:center;padding:15px 0;border:1px solid #fff4;font:600 14px Arial;letter-spacing:0;color:white;transition:.3s}
+#times input:checked+span{background:#ce3121;border-color:#ce3121}
+#times input:focus-visible+span{outline:2px solid white}
+#times input:disabled+span{opacity:.3;cursor:default}
+#times small,#bookingRecap{grid-column:1/-1;font:14px/1.6 Arial;color:#ddd}
+.booking-form{padding-bottom:50px}
+@media(max-width:750px){
+ .hero-title{font-size:10vw}.hero-kicker{font-size:9px;letter-spacing:.08em}
+ .hero-bottom p{font-size:14px}.hero-bottom{gap:20px}
+ .panel-section h2{font-size:clamp(32px,9vw,54px);overflow-wrap:anywhere}
+ #times div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

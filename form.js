@@ -143,6 +143,7 @@ requestForm?.addEventListener("submit", event => {
     "",
     `Имя: ${name}`,
     `Тип проекта: ${type}`,
+    ...briefAnswers(),
     `Описание: ${details || "Пока нет подробностей."}`
   ].join("\n");
 
@@ -523,3 +524,50 @@ if(priceElement&&!motion.matches)new MutationObserver(()=>{
  priceElement.getAnimations().forEach(a=>a.cancel());
  priceElement.animate([{transform:'translateY(7px)',color:'#89afff'},{transform:'none',color:'#fff'}],{duration:380});
 }).observe(priceElement,{childList:true});
+
+// A short, editable brief. Only the final action opens Telegram.
+function briefAnswers(){
+ return [...requestForm.querySelectorAll('fieldset')].map(group=>{
+  const selected=[...group.querySelectorAll(':checked')].map(input=>input.value);
+  return selected.length?group.querySelector('legend').textContent+' — '+selected.join(', '):'';
+ }).filter(Boolean);
+}
+if(requestForm){
+ const f=requestForm, [nameField,typeField,detailsField]=f.querySelectorAll('label');
+ const submit=f.querySelector('button'), type=f.querySelector('select');
+ type.add(new Option('Нужна консультация'));
+ const questions=[
+  ['Цель','Привлекать заявки','Продавать товары','Принимать записи','Показать работы','Автоматизировать задачи'],
+  ['Бюджет','До 10 000 ₽','10–20 тыс. ₽','Больше 20 тыс. ₽','Нужен расчёт'],
+  ['Срок','В течение месяца','Через 1–2 месяца','Без точной даты']
+ ];
+ const groups=questions.map(([label,...options],i)=>{
+  const el=document.createElement('fieldset');
+  el.innerHTML='<legend>'+label+'</legend>'+options.map(v=>'<label><input type="'+(i?'radio':'checkbox')+'" name="q'+i+'" value="'+v+'"><span>'+v+'</span></label>').join('');
+  return el;
+ });
+ const stages=[[typeField,groups[0]],[groups[1],groups[2]],[nameField,detailsField]];
+ f.classList.add('brief');
+ const status=document.createElement('div'),back=document.createElement('button'),next=document.createElement('button');
+ status.setAttribute('role','status');status.className='briefStatus';
+ back.type=next.type='button';back.textContent='← Назад';next.textContent='Далее →';next.className='button';
+ const summary=document.createElement('p');
+ summary.className='summary';
+ submit.firstChild.textContent='Продолжить в Telegram ';
+ f.replaceChildren(status,...stages.flat(),summary,back,next,submit,formMessage);
+ let page=0;
+ function step(n){
+  page=n;
+  stages.forEach((stage,i)=>stage.forEach(el=>el.hidden=i!==n));
+  status.textContent=['01 / Задача','02 / Бюджет и сроки','03 / Проверьте бриф'][n];
+  summary.textContent=[type.value,...briefAnswers()].join(' · ');
+  back.hidden=n===0;next.hidden=n===2;
+  submit.hidden=formMessage.hidden=summary.hidden=n!==2;
+  nameField.querySelector('input').disabled=n!==2;
+  if(f.getBoundingClientRect().top<70)f.scrollIntoView({block:'start'});
+ }
+ next.onclick=()=>{if(type.reportValidity())step(page+1)};
+ back.onclick=()=>step(page-1);
+ f.addEventListener('submit',e=>{if(page!==2){e.preventDefault();e.stopImmediatePropagation();next.click()}},true);
+ step(0);
+}

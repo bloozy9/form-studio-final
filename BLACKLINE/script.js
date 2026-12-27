@@ -94,6 +94,7 @@ function openPanel(name) {
   });
 
   document.getElementById(panel.element).classList.add("active");
+  if(name==="booking"){drawTimes();updateRecap()}
   panelNumber.textContent = panel.title;
 
   sidePanel.classList.add("active");
@@ -393,6 +394,7 @@ bookingForm.addEventListener("submit", event => {
   event.preventDefault();
 
   const formData = new FormData(bookingForm);
+  if(!available(formData.get("time"))){drawTimes();formMessage.textContent="Выбери будущее время.";return;}
 
   const name = formData.get("name").trim();
   const phone = formData.get("phone");
@@ -416,7 +418,7 @@ bookingForm.addEventListener("submit", event => {
   const formattedDate = `${dateParts[2]}.${dateParts[1]}.${dateParts[0]}`;
 
   formMessage.textContent =
-    `Спасибо, ${name}! Демозапись создана: ${service}, ${formattedDate}. Мастер: ${master}. Для реальной записи нужно подключить отправку заявки.`;
+    `Спасибо, ${name}! Демозапись создана: ${service}, ${formattedDate} в ${formData.get("time")}. Мастер: ${master}. Для реальной записи нужно подключить отправку заявки.`;
 
   bookingForm.querySelector(".submit-button").textContent = "ЗАЯВКА ПОДГОТОВЛЕНА ✓";
 });
@@ -462,3 +464,25 @@ document.querySelectorAll(".primary-button, .outline-button").forEach(button => 
 });
 
 /* END BLACKLINE */
+
+const timeGrid=document.querySelector('#times div');
+const bookingRecap=document.querySelector('#bookingRecap');
+const bookingMaster=document.querySelector('#bookingMaster');
+const slots=['10:00','11:30','13:00','14:30','16:00','17:30','19:00','20:30'];
+function available(time){
+ return slots.includes(time)&&new Date(bookingDate.value+'T'+time)>new Date();
+}
+function drawTimes(){
+ const prev=bookingForm.elements.time?.value;
+ timeGrid.innerHTML=slots.map(time=>'<label><input type="radio" name="time" value="'+time+'" required '+(!available(time)?'disabled':time===prev?'checked':'')+'><span>'+time+'</span></label>').join('');
+ if(!slots.some(available))timeGrid.insertAdjacentHTML('beforeend','<small>'+(bookingDate.value?'Выбери другую дату — на сегодня время закончилось.':'Сначала выбери дату.')+'</small>');
+}
+function updateRecap(){
+ const item=[...document.querySelectorAll('.price-item')].find(el=>el.dataset.service===bookingService.value);
+ bookingRecap.textContent=[item&&bookingService.value+' · '+item.querySelector('b').textContent,bookingMaster.value,bookingDate.value.split('-').reverse().join('.'),bookingForm.elements.time?.value].filter(Boolean).join(' / ');
+ formMessage.textContent='';
+ bookingForm.querySelector('.submit-button').textContent='ПРОВЕРИТЬ ЗАПИСЬ ↗';
+}
+bookingDate.addEventListener('input',drawTimes);
+bookingForm.addEventListener('input',updateRecap);
+drawTimes();

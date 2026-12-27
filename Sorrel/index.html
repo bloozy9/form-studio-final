@@ -1255,7 +1255,32 @@
       }
     }
   </style>
-</head>
+<style>
+.hero{background-color:#30241a;overflow:hidden}
+.hero-content{animation:arrive 1s ease-out}
+.hero .text-link,.modal-add,.product-action{transition:.4s}
+.hero .text-link{padding:16px 23px;border:1px solid #fff9;border-radius:50px}
+.hero .text-link:hover{background:var(--cream);color:#281c13}
+.brew{display:grid;grid-template-columns: .9fr 1.1fr;gap:6vw;padding-block:9vw;scroll-margin-top:60px}
+.brew-photo{position:relative;background:radial-gradient(ellipse at 70% 20%,#ae835f,#321e13);overflow:hidden;min-height:280px}
+.brew-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.76);transition:transform 1.6s}
+.brew-photo:hover img{transform:scale(1.07)}
+.brew-photo em{position:absolute;left:8%;bottom:6%;color:#fff3dd;font:italic 6vw Georgia;letter-spacing:-.06em}
+.brew h2{font:400 clamp(50px,6vw,92px)/1.1 var(--serif);letter-spacing:-.06em;margin:20px 0 30px}
+.brew button{color:inherit;border:0;background:none;cursor:pointer;font:inherit}
+.brew-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.brew-filter button{padding:12px 15px;border:1px solid #33241855;border-radius:30px;font-size:14px;transition:.3s}
+.brew-filter button[aria-pressed=true],.drink:hover i{background:var(--green);color:var(--cream)}
+.brew .drink{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:18px 0;border-top:1px solid var(--line);animation:arrive .45s ease both}
+.drink[hidden]{display:none}
+.drink span{font:400 clamp(21px,2vw,29px) var(--serif);flex:1}
+.drink small{display:block;font:14px/1.45 Arial;margin-top:5px;color:#625345}
+.drink i{border-radius:50%;border:1px solid #60472d66;display:grid;place-items:center;width:40px;height:40px;font:22px Arial;transition:.3s}
+#brew-status{min-height:44px;padding-top:10px;font-size:14px}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:860px){.brew{grid-template-columns:100%;padding-block:65px}.brew-photo{min-height:220px}.brew-photo em{font-size:58px}.brew-filter button{padding:11px;font-size:13px}.brew .drink{gap:7px}.drink small{font-size:13px}.drink b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.brew .drink,.hero-content{animation:none}}
+</style></head>
 
 <body>
 
@@ -1267,7 +1292,7 @@
     <nav class="nav" id="nav">
       <a href="#story">О нас</a>
       <a href="#process">Наш подход</a>
-      <a href="#coffee">Кофе</a>
+      <a href="#drinks">Меню</a><a href="#coffee">Зерно</a>
       <a href="#visit">Контакты</a>
     </nav>
 
@@ -1292,14 +1317,27 @@
           Тщательно отбираем зёрна, бережно обжариваем и создаём кофе для моментов, которые хочется проживать не спеша.
         </p>
 
-        <a href="#coffee" class="text-link">Выбрать свой кофе <span>↗</span></a>
+        <a href="#drinks" class="text-link">Смотреть меню <span>↗</span></a>
       </div>
     </div>
   </section>
 
   <!-- INTRO -->
 
-  <section class="intro container reveal" id="story">
+  <section class="brew container" id="drinks">
+  <div class="brew-photo"><img loading="lazy" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85" alt="Кофе Sorrel"><em>sorrel.</em></div>
+  <div class="brew-copy">
+    <div class="mono">SORREL / КОФЕЙНЯ</div>
+    <h2>В чашке.</h2>
+    <div class="brew-filter" role="group" aria-label="Меню напитков">
+      <button aria-pressed="true">Все</button><button aria-pressed="false">Чёрный</button><button aria-pressed="false">С молоком</button><button aria-pressed="false">Холодный</button>
+    </div>
+    <div id="brew-list"></div>
+    <p id="brew-status" role="status"></p>
+    <a class="text-link" href="#coffee">Выбрать кофе в зёрнах ↓</a>
+  </div>
+</section>
+<section class="intro container reveal" id="story">
     <div>
       <div class="section-label mono">01 — Немного о нас</div>
       <h2>Мы верим, что лучшие вещи не терпят спешки.</h2>
@@ -1654,6 +1692,39 @@
       }
     ];
 
+    const drinks=[
+      ['Эспрессо',1,'35 мл','Плотный, с нотами фундука',160,0],
+      ['Фильтр',1,'250 мл','Бергамот и персик',210,1],
+      ['Капучино',2,'200 мл','Молочная пена и шоколад',250,0],
+      ['Флэт уайт',2,'180 мл','Двойной эспрессо и молоко',280,2],
+      ['Айс-латте',3,'350 мл','Эспрессо, молоко и лёд',310,1],
+      ['Колд брю',3,'250 мл','Холодная экстракция, сливовое послевкусие',290,2]
+    ];
+    const drinkList=document.getElementById('brew-list');
+    const statusLine=document.getElementById('brew-status');
+    const filters=document.querySelectorAll('.brew-filter button');
+    drinks.forEach(([name,group,size,notes,price,img])=>{
+      const id=coffeeData.push({name:name+' · '+size,notes,price,image:coffeeData[img].image})-1;
+      const row=document.createElement('button');
+      row.className='drink';
+      row.dataset.group=group;
+      row.setAttribute('aria-label','Добавить '+name+' за '+price+' ₽');
+      row.innerHTML='<span>'+name+'<small>'+size+' · '+notes+'</small></span><b>'+price+' ₽</b><i>+</i>';
+      row.onclick=()=>{
+        addToBag(id);
+        const count=bag.find(x=>x.id===id).quantity;
+        statusLine.textContent=name+' в корзине · '+count+' шт.';
+        row.querySelector('i').textContent='✓';
+        setTimeout(()=>row.querySelector('i').textContent='+',900);
+      };
+      drinkList.append(row);
+    });
+    filters.forEach((button,i)=>button.onclick=()=>{
+      filters.forEach(el=>el.setAttribute('aria-pressed',el===button));
+      for(const row of drinkList.children)row.hidden=!!i&&Number(row.dataset.group)!==i;
+      statusLine.textContent='';
+    });
+
     /* CART STORAGE */
 
     let bag = [];
@@ -1675,7 +1746,7 @@
     }
 
     function saveBag() {
-      localStorage.setItem("sorrel-bag", JSON.stringify(bag));
+      try{localStorage.setItem("sorrel-bag", JSON.stringify(bag))}catch{}
     }
 
     /* PRODUCT MODAL */
@@ -1926,3 +1997,4 @@
 
 </body>
 </html>
+
