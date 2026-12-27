@@ -1,0 +1,26 @@
+.sectors{padding-top:46px;margin-top:55px;border-top:1px solid var(--line)}
+.sectors>h2{font-size:clamp(26px,3vw,54px);margin:0 0 24px;letter-spacing:-.05em}
+.sectors>div{display:flex;flex-wrap:wrap;gap:12px 30px}
+.sectors a{display:inline-block;font-size:clamp(16px,1.35vw,22px);padding:7px 0;border-bottom:1px solid var(--line)}
+.sectors a::after{content:' ↗︎';color:#5679ff}
+.sectors a:hover,.sectors a:focus-visible{color:#5479ff;border-color:currentColor}
+.market{--space:clamp(20px,5vw,110px)}
+.market main,.market .mast{width:min(1700px,100%);margin:auto;padding-inline:var(--space)}
+.market .mast,.market .links,.market .caption{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.market .mast{padding-block:24px;border-bottom:1px solid var(--line)}
+.market .lead{display:grid;grid-template-columns:1.04fr 1fr;gap:4vw;align-items:center;padding:clamp(52px,7vw,125px) 0}
+.market .lead h1{position:static;font-size:clamp(44px,5.6vw,104px);line-height:1.04;margin:24px 0;letter-spacing:-.068em;text-wrap:balance}
+.market .lead p,.market .answer{max-width:56ch;font-size:clamp(17px,1.35vw,23px);line-height:1.55;color:#c4c4cc}
+.market .links{justify-content:flex-start;margin-top:30px}
+.market .example{display:block;overflow:hidden;background:#17171b}
+.market .example img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;object-position:top;transition:transform .65s var(--ease)}
+.market .example:hover img{transform:scale(1.035)}
+.market .caption{margin-top:15px;font-size:14px}
+.market .caption a{border-bottom:1px solid}
+.market .info{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:clamp(36px,5vw,88px) 0;border-top:1px solid var(--line)}
+.market h2{margin:0;font-size:clamp(32px,3.8vw,72px);letter-spacing:-.055em}
+.market .info p+p{margin-top:1em}
+.market .answer a{color:white;text-decoration:underline;text-underline-offset:5px}
+.market .sectors{margin:0 0 55px}
+.market .sectors h2{margin-bottom:20px;font-size:26px}
+@media(max-width:850px){.market .lead,.market .info{grid-template-columns:100%;gap:30px}.market .mast{font-size:14px}.market .lead h1{font-size:clamp(36px,10vw,76px)}.market .caption{gap:8px}.market .links{gap:12px}.market .button{padding:13px 18px;font-size:14px}}
