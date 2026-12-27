@@ -447,3 +447,36 @@ figcaption { margin-top:.85em; font-size:.94rem }
 [hidden] { display:none !important }
 section[tabindex="-1"]:focus,main[tabindex="-1"]:focus { outline:none }
 
+
+/* Film strip and elevation study */
+.previews{display:none}
+@media(min-width:1050px){
+ .sequence{display:none}
+ .previews{display:flex;gap:8px;align-items:center}
+ .previews button{width:clamp(60px,5vw,96px);height:48px;overflow:hidden;padding:0;opacity:.62;transition:opacity .4s,transform .45s var(--ease)}
+ .previews button[aria-pressed=true],.previews button:hover{opacity:1;transform:translateY(-5px)}
+ .previews button[aria-pressed=true]{outline:1px solid var(--cream);outline-offset:3px}
+ .previews img{transition:transform .7s var(--ease)}
+ .previews button:hover img{transform:scale(1.13)}
+}
+.study{padding-bottom:var(--space)}
+.study-head,.study-foot{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
+.study-head{margin-bottom:clamp(25px,4vw,70px)}
+.study-head h2{font-size:clamp(40px,7vw,125px)}
+.study-foot{font-size:.875rem;line-height:1.55;margin-top:18px}
+.study-foot p:last-child{color:#675f55}
+.trace{--cut:61%;aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid #443e3333;isolation:isolate}
+.trace>*{position:absolute;inset:0}
+.trace>svg{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.trace input{margin:0;padding:0;border:0;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
+.trace input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.trace input::-moz-range-thumb{width:1px;border:none;height:100%}
+.trace:has(:focus-visible){outline:3px solid #845f36;outline-offset:4px}
+.divider{left:var(--cut);width:2px;background:white;box-shadow:0 0 15px #16120d60}
+.divider span{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;width:clamp(38px,4vw,60px);aspect-ratio:1;background:var(--cream);box-shadow:0 4px 20px #21170d40;font:18px Arial;transition:scale .3s}
+@media(max-width:720px){
+ .study-foot{display:grid;gap:6px;font-size:.81rem}
+ .trace{aspect-ratio:1.16}
+ .trace>img,.trace>svg{width:153.25%;max-width:none;left:-42%}
+ .trace>svg{clip-path:inset(0 calc(72.594% - var(--cut) * .65253) 0 0)}
+}

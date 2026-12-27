@@ -276,7 +276,6 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)});
 Object.assign(cases,{
- vera:{title:'VERA',category:'Real estate / 3D',url:'./VERA/index.html',description:'Концепт сайта клубного дома. Поверните дом, выберите этаж на фасаде и сравните планировки квартир.',details:[['Задача','Помочь выбрать квартиру'],['Фокус','Интерактивная модель и избранное']]},
  atelier:{title:'ATELIER 01',category:'Architecture / Web design',url:'./ATELIER-01/index.html',description:'Портфолио архитектурного бюро. Полноэкранные фотографии сменяются чертежами и интерактивным макетом.',details:[['Задача','Показать пространство в деталях'],['Фокус','Галерея и 3D-макет']]},
  obsidian:{title:'OBSIDIAN',category:'Detailing / Web design',url:'./OBSIDIAN/index.html',description:'Сайт детейлинг-студии. Посетитель знакомится с видами защиты кузова и выбирает комплекс работ для своего автомобиля.',details:[['Задача','Объяснить различия услуг'],['Фокус','Фотографии и подбор ухода']]}
 });
@@ -287,6 +286,18 @@ document.querySelectorAll('[data-open-case]').forEach(btn=>btn.onclick=()=>{
  $('#caseCategory').textContent=c.category;
  $('#caseDescription').textContent=c.description;
  $('#caseVisit').href=c.url;
+ let discuss=$('#caseDiscuss');
+ if(!discuss){
+  discuss=document.createElement('a');
+  discuss.id='caseDiscuss';
+  discuss.className='button outline';
+  discuss.style.margin='10px 0 0 6px';
+  discuss.target='_blank';
+  discuss.rel='noopener';
+  discuss.textContent='Обсудить в Telegram';
+  $('#caseVisit').after(discuss);
+ }
+ discuss.href='https://t.me/bloozy9?text='+encodeURIComponent('Здравствуйте! Мне понравился проект '+c.title+'. Хочу обсудить похожую задачу.');
  $('#caseDetails').replaceChildren(...c.details.map(([k,v])=>{
  const row=document.createElement('p'); row.textContent=k+' — '+v;return row
  }));
@@ -294,10 +305,27 @@ document.querySelectorAll('[data-open-case]').forEach(btn=>btn.onclick=()=>{
 });
 $('.close').onclick=()=>modal.close();
 modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()};
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b));
- document.querySelectorAll('article').forEach(x=>x.hidden=b.dataset.filter!=='all'&&x.dataset.category!==b.dataset.filter);
-});
+const filters=[...document.querySelectorAll('[data-filter]')];
+if(filters.length){
+ function applyFilter(){
+  const selected=filters.find(b=>b.dataset.filter===location.hash.slice(1))||filters[0];
+  filters.forEach(btn=>{
+   btn.setAttribute('aria-pressed',String(btn===selected));
+   btn.classList.toggle('active',btn===selected);
+  });
+  document.querySelectorAll('.grid article').forEach(card=>{
+   card.hidden=selected.dataset.filter!=='all'&&card.dataset.category!==selected.dataset.filter;
+  });
+ }
+ filters.forEach(btn=>btn.onclick=()=>{
+  const hash=btn.dataset.filter==='all'?'':'#'+btn.dataset.filter;
+  if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash);
+  applyFilter();
+ });
+ window.addEventListener('popstate',applyFilter);
+ window.addEventListener('hashchange',applyFilter);
+ applyFilter();
+}
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 if(!motion.matches&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{

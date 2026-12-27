@@ -145,9 +145,21 @@ $$('.project').forEach(button => {
 const hero = $('.hero');
 const slides = $$('.slide');
 let current = 0, swipe;
+const previews=slides.map((slide,i)=>{
+ const b=document.createElement('button');
+ b.setAttribute('aria-label','Показать проект «'+projects[i].name+'»');
+ b.setAttribute('aria-pressed',String(i===0));
+ const img=new Image();
+ img.alt='';img.src=$('img',slide).src;
+ b.append(img);
+ b.onclick=()=>{if(i!==current)changeSlide(i-current)};
+ $('.previews').append(b);
+ return b;
+});
 function changeSlide(dir) {
   const previous = current;
   current = (previous+dir+slides.length)%slides.length;
+  previews.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
   const slide = slides[current];
   const p = projects[current];
   slides.forEach((s,i) => {
@@ -734,3 +746,31 @@ function initModel(T) {
 }
 initModel(window.THREE);
 
+
+// Compare the hand-drawn elevation and its reference at the same scale.
+const trace=$('.trace'), range=$('input',trace);
+$('.fins',trace).setAttribute('d',[[651,695,98,52,211,201],[517,552,144,133,242,234],[433,497,296,289,373,374]].map(([x,end,y,y2,z,z2])=>{
+ let d='';
+ for(let i=x;i<=end;i+=4){
+  const u=(i-x)/(end-x);
+  d+='M'+i+' '+(y+u*(y2-y))+'V'+(z+u*(z2-z));
+ }
+ return d;
+}).join(''));
+function alignDrawing(){
+ trace.style.setProperty('--cut',range.value+'%');
+ range.setAttribute('aria-valuetext',range.value+'% эскиза');
+}
+range.oninput=alignDrawing;
+alignDrawing();
+if(animate() && window.IntersectionObserver){
+ const arrival=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return;
+  arrival.disconnect();
+  if(range.value==='61' && document.activeElement!==range){
+   gsap.fromTo(trace,{'--cut':'88%'},{'--cut':'61%',duration:1.55,ease:'power3.inOut'});
+  }
+ },{threshold:.28});
+ arrival.observe(trace);
+ for(const event of ['pointerdown','keydown','input'])range.addEventListener(event,()=>{gsap.killTweensOf(trace);alignDrawing()});
+}

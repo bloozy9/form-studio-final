@@ -10,12 +10,12 @@
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cormorant-cyrillic-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cormorant-cyrillic-italic.woff2">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=8">
   <script>if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("booting");</script>
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/three.min.js"></script>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=8"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -82,7 +82,7 @@
           <span class="scroll-sign" aria-hidden="true"><i></i></span>
           <span class="micro">Листайте вниз</span>
         </a>
-        <div class="sequence" aria-hidden="true"><span id="index">01</span><i></i><span>04</span></div>
+        <div class="previews" role="group" aria-label="Выбор проекта"></div><div class="sequence" aria-hidden="true"><span id="index">01</span><i></i><span>04</span></div>
         <div class="hero-select">
           <div aria-live="polite" aria-atomic="true"><button id="heroProject" aria-haspopup="dialog"><span>Дом в соснах</span><small>Репино, 2025</small></button></div>
           <button class="circle prev" data-dir="-1" aria-label="Предыдущий проект"><svg><use href="#chevron"/></svg></button>
@@ -104,6 +104,41 @@
       </div>
     </section>
 
+    <section class="study paper" id="drawing" aria-labelledby="drawingTitle">
+      <div class="wrap">
+        <div class="study-head"><h2 class="heading" id="drawingTitle" data-split>От линии <em>к объёму</em></h2>
+          <a class="text-link" href="#model">Перейти к 3D-макету</a></div>
+        <div class="trace">
+          <img loading="lazy" src="assets/hero.webp" alt="Дом в соснах со стороны террасы">
+          <svg aria-hidden="true" viewBox="0 0 800 450" preserveAspectRatio="none">
+            <defs>
+              <pattern id="gridPaper" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#847963" opacity=".23" fill="none" stroke-width=".6"/></pattern>
+              <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#524838" stroke-width=".6"/></pattern>
+            </defs>
+            <rect width="800" height="450" fill="#eee9dc"/>
+            <rect width="800" height="450" fill="url(#gridPaper)"/>
+            <g stroke="#534737" stroke-width=".75" fill="none">
+              <g stroke-dasharray="6 4" opacity=".54">
+                <path d="M115 307L710 -3M125 339L717 228M100 365L800 381M236 172V393M391 110V407M703 0V450M50 270H402M50 319H236"/>
+              </g>
+              <path d="M210 262L703 1L801 63V252L703 230L210 321Z M392 193L696 51V201L392 270Z" stroke-width="1.5"/>
+              <path d="M703 1V230M210 321L265 325L682 266L801 282V252L703 230Z" fill="url(#hatch)"/>
+              <path d="M392 193L417 197L651 98V211L696 201V51Z" fill="url(#hatch)"/>
+              <path d="M417 197V265M438 188V260M477 171V250M516 155V242M552 140V234M592 122V225M624 110V218M300 320V370L731 379V274M357 311V370M392 307V372M415 304V372M497 292V374M510 290V374M554 284V375M613 276V377M683 266V378M706 270V379"/>
+              <path class="fins"/>
+              <path d="M188 383L379 384L801 404M160 389L379 390L636 414L570 434L692 450M379 390V450M801 418L640 407L606 417L801 435M606 417V430M570 434V450M310 372L801 386M688 350V377H635V360H688M662 360V344M651 344Q663 323 676 344Z"/>
+              <path d="M103 378Q110 290 100 0M123 0L118 224L130 372M146 365L138 0M151 0L153 327L164 363M212 334L206 0M202 0L195 346M102 129L41 58M145 90L190 28M119 150L91 99L46 90M217 233L270 122L315 100" opacity=".65"/>
+              <path d="M25 393Q125 362 250 380M55 402L149 379L197 386L300 424L331 450M0 375L141 363L229 373" />
+              <path d="M62 266V370M57 274L67 264M57 324L67 314M57 370L67 360M45 365H163" stroke="#a16b42"/>
+            </g>
+            <g fill="#846341" font-family="monospace" font-size="9" letter-spacing="1"><text x="29" y="264">02</text><text x="29" y="314">01</text><text x="24" y="361">±0.00</text><text x="28" y="425">A—01 / РЕПИНО</text></g>
+          </svg>
+          <div class="divider" aria-hidden="true"><span>‹　›</span></div>
+          <input type="range" min="0" max="100" value="61" aria-label="Доля эскиза на фотографии">
+        </div>
+        <div class="study-foot"><p>Дом в соснах · Репино</p><p>Двигайте разделитель, чтобы сравнить эскиз и фото</p></div>
+      </div>
+    </section>
     <section id="projects" class="paper projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-top">
