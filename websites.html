@@ -1,177 +1,35 @@
-<!DOCTYPE html>
-<html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08090b"><meta name="description" content="Избранные сайты и веб-проекты FORM Studio.">
-<title>Websites — FORM Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script>
-<style>
-.portfolio-filters{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 30px;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.1)}
-.portfolio-filter{display:inline-flex;align-items:center;gap:13px;padding:12px 16px;border:1px solid rgba(255,255,255,.13);border-radius:3px;background:rgba(255,255,255,.025);color:#a7aab2;font:11px var(--mono);letter-spacing:.04em;transition:background .25s,border-color .25s,color .25s,transform .25s}
-.portfolio-filter span{color:#686e79;font-size:9px}
-.portfolio-filter:hover,.portfolio-filter.active{color:#08090b;background:#e8ebf0;border-color:#e8ebf0;transform:translateY(-2px)}
-.portfolio-filter.active span,.portfolio-filter:hover span{color:#5d626b}
-.projects-grid .project-card[hidden]{display:none!important}
-.obsidian-image{position:relative;min-height:540px;height:540px;overflow:hidden;background:linear-gradient(180deg,rgba(8,8,8,.08),rgba(8,8,8,.45)),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85') center/cover}
-.obsidian-preview{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:36px;background:linear-gradient(90deg,rgba(5,5,5,.82),rgba(5,5,5,.08));}
-.obsidian-preview strong{font:400 clamp(34px,5vw,62px)/1 Unbounded,sans-serif;letter-spacing:-.07em;color:#f1ece4}
-.obsidian-preview small{font:10px 'DM Mono',monospace;letter-spacing:.2em;color:#d5b78f;margin-bottom:18px}
-.obsidian-preview span{font:10px 'DM Mono',monospace;letter-spacing:.16em;color:#d7cfc2;margin-top:18px}
-@media(max-width:650px){.obsidian-image{height:340px;min-height:340px}.obsidian-preview{padding:24px}}
-@media(max-width:650px){.portfolio-filters{gap:7px;margin:24px 0}.portfolio-filter{padding:10px 11px;font-size:10px;gap:8px}}
-.atelier-image{position:relative;min-height:540px;height:540px;overflow:hidden;background:linear-gradient(180deg,rgba(8,10,9,.04),rgba(8,10,9,.72)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85') center/cover;transition:background-size .6s}
-.atelier-preview{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:34px;background:linear-gradient(180deg,rgba(0,0,0,.24),transparent 40%,rgba(0,0,0,.65))}
-.atelier-preview small{font:10px 'DM Mono',monospace;letter-spacing:.18em;color:#e5d7c6}
-.atelier-preview strong{font:400 clamp(44px,6vw,84px)/.95 'Instrument Serif',Georgia,serif;letter-spacing:-.03em;color:#f1eee8}
-.atelier-preview em{font:11px 'Manrope',sans-serif;color:#d9d3c8;font-style:normal;letter-spacing:.05em}
-@media(max-width:650px){.atelier-image{height:340px;min-height:340px}.atelier-preview{padding:24px}}
-</style>
-</head><body>
-<div class="living-wallpaper" aria-hidden="true"><div class="wallpaper-noise"></div><div class="wallpaper-grid"></div><div class="wallpaper-cloud cloud-one"></div><div class="wallpaper-cloud cloud-two"></div><div class="wallpaper-cloud cloud-three"></div><div class="wallpaper-orb orb-one"></div><div class="wallpaper-orb orb-two"></div><div class="wallpaper-light"></div><div class="wallpaper-vignette"></div></div>
-  <header class="header">
-    <a href="./index.html#home" class="logo">FORM<span>.</span></a>
-
-    <nav class="nav" id="nav">
-      <a href="./index.html#works">Работы</a>
-      <a href="./index.html#services">Услуги</a>
-      <a href="./index.html#calculator">Стоимость</a>
-      <a href="./index.html#process">Процесс</a>
-      <a href="./index.html#about">О студии</a>
-      <a href="./index.html#contact">Контакты</a>
-    </nav>
-
-    <a href="#calculator" class="header-cta">Обсудить проект <span>↗</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
-  </header>
-<main class="portfolio-page"><section class="section works portfolio-category-page"><div class="portfolio-backline"><a href="./index.html#works" class="portfolio-back">← На главную</a><span class="eyebrow">FORM STUDIO / SELECTED WORKS</span></div><div class="section-heading"><div><span class="eyebrow">01 / WEB DEVELOPMENT</span><h2>Websites<span>.</span></h2></div><p>Сайты, бренды и цифровые впечатления. Каждый проект — отдельная визуальная история.</p></div><div class="portfolio-filters" role="group" aria-label="Категории проектов">
-<button class="portfolio-filter active" type="button" data-filter="all" aria-pressed="true">Все проекты <span>06</span></button>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORM Studio — Сайты</title><meta name="description" content="Дизайн и разработка сайтов, онлайн-запись и Telegram-боты для бизнеса. Проекты FORM Studio и расчёт стоимости.">
+<link rel="stylesheet" href="form.css"><script defer src="form.js"></script></head>
+<body id="top"><header><a class="logo" href="index.html#home">form<sup>studio</sup></a>
+<nav id="nav"><a href="index.html#works">Работы<sup>07</sup></a>
+<a href="index.html#services">Услуги</a>
+<a href="index.html#calculator">Стоимость</a>
+<a href="index.html#process">Процесс</a>
+<a href="index.html#about">О студии</a>
+<a href="index.html#contact">Контакты</a></nav>
+<a class="talk" href="index.html#request">Обсудить проект <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a><button id="menuToggle" aria-expanded="false" aria-controls="nav">Меню</button></header><main><section class="archive"><a href="index.html#works">← К портфолио</a><h1>Сайты<sup>06</sup></h1><div class="filters"><button class="portfolio-filter active" type="button" data-filter="all" aria-pressed="true">Все проекты <span>06</span></button>
 <button class="portfolio-filter" type="button" data-filter="coffee" aria-pressed="false">Кофейни <span>01</span></button>
 <button class="portfolio-filter" type="button" data-filter="detailing" aria-pressed="false">Детейлинг <span>01</span></button>
 <button class="portfolio-filter" type="button" data-filter="barber" aria-pressed="false">Барбершопы <span>02</span></button>
 <button class="portfolio-filter" type="button" data-filter="perfumery" aria-pressed="false">Парфюмерия <span>01</span></button>
-<button class="portfolio-filter" type="button" data-filter="architecture" aria-pressed="false">Архитектура <span>01</span></button>
-</div>
-<div class="projects-grid">
-
-        <article class="project-card" data-project="sorrel" data-category="coffee">
-          <a class="project-link" href="./Sorrel/index.html" target="_blank" rel="noopener noreferrer">
-            <div class="project-image sorrel-image">
-              <div class="project-overlay">
-                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
-              </div>
-              <div class="sorrel-preview">
-                <img src="./sorrel-preview.png" alt="Предпросмотр проекта Sorrel">
-              </div>
-            </div>
-          </a>
-          <div class="project-info">
-            <div><h3>Sorrel</h3><span>Кофейня / Веб-сайт</span></div>
-            <button class="case-button" data-open-case="sorrel">О проекте ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-project="blackline" data-category="barber">
-          <a class="project-link" href="./BLACKLINE/index.html" target="_blank" rel="noopener noreferrer">
-            <div class="project-image blackline-image">
-              <div class="project-overlay">
-                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
-              </div>
-              <img src="./blackline-preview.png" class="blackline-preview-image" alt="Предпросмотр проекта BLACKLINE">
-            </div>
-          </a>
-          <div class="project-info">
-            <div><h3>BLACKLINE</h3><span>Барбершоп / Веб-сайт</span></div>
-            <button class="case-button" data-open-case="blackline">О проекте ↗</button>
-          </div>
-        </article>
-
-        <!-- NOCTRA -->
-        <article class="project-card" data-project="noctra" data-category="brand">
-          <a class="project-link" href="./NOCTRA/index.html" target="_blank" rel="noopener noreferrer">
-            <div class="project-image noctra-image">
-              <div class="project-overlay">
-                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
-              </div>
-
-              <div class="noctra-preview">
-                <span class="noctra-label">PARFUM / COLLECTION 01</span>
-                <span class="noctra-wordmark">NOCTRA</span>
-                <span class="noctra-caption">PERFUME FOR THE HOURS AFTER MIDNIGHT</span>
-              </div>
-            </div>
-          </a>
-
-          <div class="project-info">
-            <div>
-              <h3>NOCTRA</h3>
-              <span>Парфюмерный бренд / 3D Experience</span>
-           <button class="case-button" data-open-case="noctra">О проекте ↗</button>
-            </div>
-            <span class="project-number">03 ↗</span>
-          </div>
-        </article>
-        <!-- BIG BRO -->
-        <article class="project-card" data-project="bigbro" data-category="barber">
-          <a class="project-link" href="./BIG BRO/index.html" target="_blank" rel="noopener noreferrer">
-            <div class="project-image bigbro-image">
-              <div class="project-overlay">
-                <span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span>
-              </div>
-              <img src="./bigbro-preview.png" alt="BIG BRO — концепт сайта">
-            </div>
-          </a>
-          <div class="project-info">
-            <div>
-              <h3>BIG BRO</h3>
-              <span>Барбершопы / Концепт сайта</span>
-            </div>
-            <button class="case-button" data-open-case="bigbro">О проекте ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-project="obsidian" data-category="detailing">
-<a class="project-link" href="./OBSIDIAN/index.html" target="_blank" rel="noopener noreferrer">
-<div class="project-image obsidian-image"><div class="project-overlay"><span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span></div><div class="obsidian-preview"><small>AUTOMOTIVE ATELIER / CONCEPT 2026</small><strong>OBSIDIAN.</strong><span>БОЛЬШЕ, ЧЕМ ДЕТЕЙЛИНГ.</span></div></div>
-</a>
-<div class="project-info"><div><h3>OBSIDIAN</h3><span>Детейлинг / Концепция сайта</span></div><a class="case-button" href="./OBSIDIAN/index.html" target="_blank" rel="noopener noreferrer">Открыть проект ↗</a></div>
-</article>
-
-        <!-- ATELIER 01 — архитектура, концептуальный проект -->
-        <article class="project-card" data-project="atelier01" data-category="architecture">
-          <a class="project-link" href="https://bloozy9.github.io/form-studio-final/ATELIER-01/index.html" target="_blank" rel="noopener noreferrer" aria-label="ATELIER 01 — открыть сайт">
-            <div class="project-image atelier-image">
-              <div class="project-overlay"><span>ОТКРЫТЬ ПРОЕКТ</span><span>↗</span></div>
-              <div class="atelier-preview"><small>ARCHITECTURE & INTERIORS / CONCEPT 2026</small><div><strong>ATELIER 01</strong><br><em>Пространства, в которых хочется остаться</em></div></div>
-            </div>
-          </a>
-          <div class="project-info"><div><h3>ATELIER 01</h3><span>Архитектура и интерьеры / 3D-концепт</span></div><a class="case-button" href="https://bloozy9.github.io/form-studio-final/ATELIER-01/index.html" target="_blank" rel="noopener noreferrer" title="Приватное демо: нужен вход в ChatGPT">Открыть проект ↗</a></div>
-        </article>
-</div></section></main><footer class="footer"><a href="./index.html#home" class="logo">FORM<span>.</span></a><span>INDEPENDENT DIGITAL STUDIO · 2026</span><a href="https://t.me/bloozy9" target="_blank" rel="noopener noreferrer">@bloozy9 ↗</a></footer>  <!-- CASE MODAL -->
-  <div class="case-modal" id="caseModal" aria-hidden="true">
-    <div class="case-modal-backdrop" data-close-case></div>
-    <div class="case-modal-content" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
-      <button class="case-close" type="button" data-close-case aria-label="Закрыть">✕</button>
-      <span class="eyebrow" id="caseCategory">PROJECT CASE</span>
-      <h2 id="caseTitle">Название проекта</h2>
-      <p id="caseDescription"></p>
-      <div class="case-details" id="caseDetails"></div>
-      <a href="#" id="caseVisit" class="button button-light" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
-    </div>
-  </div>
-
-
-
-
-<script>
-(() => {
- const filters=[...document.querySelectorAll('[data-filter]')];
- const cards=[...document.querySelectorAll('.projects-grid [data-category]')];
- filters.forEach(button=>button.addEventListener('click',()=>{
-  const selected=button.dataset.filter;
-  filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-  cards.forEach(card=>{card.hidden=selected!=='all'&&card.dataset.category!==selected;});
- }));
-})();
-</script>
-<button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button></body></html>
+<button class="portfolio-filter" type="button" data-filter="architecture" aria-pressed="false">Архитектура <span>01</span></button></div><div class="grid"><article data-category="architecture">
+<a class="cover atelier" href="./ATELIER-01/index.html" target="_blank" rel="noopener" aria-label="Открыть ATELIER 01"><img loading="lazy" src="ATELIER-01/assets/hero.webp" alt=""><b>ATELIER 01</b></a>
+<div class="row"><div><h3>ATELIER 01</h3><p>Архитектура</p></div><button data-open-case="atelier">О проекте <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></button></div></article>
+<article data-category="perfumery">
+<a class="cover noctra" href="./NOCTRA/index.html" target="_blank" rel="noopener" aria-label="Открыть NOCTRA"><i class="bottle">NOCTRA</i></a>
+<div class="row"><div><h3>NOCTRA</h3><p>Парфюмерия</p></div><button data-open-case="noctra">О проекте <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></button></div></article>
+<article data-category="detailing">
+<a class="cover obsidian" href="./OBSIDIAN/index.html" target="_blank" rel="noopener" aria-label="Открыть OBSIDIAN"><img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85" alt=""><b>OBSIDIAN</b></a>
+<div class="row"><div><h3>OBSIDIAN</h3><p>Детейлинг</p></div><button data-open-case="obsidian">О проекте <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></button></div></article>
+<article data-category="coffee">
+<a class="cover sorrel" href="./Sorrel/index.html" target="_blank" rel="noopener" aria-label="Открыть Sorrel"><img loading="lazy" src="sorrel-preview.png" alt=""></a>
+<div class="row"><div><h3>Sorrel</h3><p>Кофейня</p></div><button data-open-case="sorrel">О проекте <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></button></div></article>
+<article data-category="barber">
+<a class="cover blackline" href="./BLACKLINE/index.html" target="_blank" rel="noopener" aria-label="Открыть BLACKLINE"><img loading="lazy" src="blackline-preview.png" alt=""></a>
+<div class="row"><div><h3>BLACKLINE</h3><p>Барбершоп</p></div><button data-open-case="blackline">О проекте <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></button></div></article>
+<article data-category="barber">
+<a class="cover bigbro" href="./BIG%20BRO/index.html" target="_blank" rel="noopener" aria-label="Открыть BIG BRO"><img loading="lazy" src="bigbro-preview.png" alt=""></a>
+<div class="row"><div><h3>BIG BRO</h3><p>Сеть барбершопов</p></div><button data-open-case="bigbro">О проекте <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></button></div></article></div></section></main><footer><a class="logo" href="index.html#home">form<sup>studio</sup></a><a href="https://t.me/bloozy9">@bloozy9 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a><a href="#top">Наверх ↑</a></footer>
+<dialog aria-labelledby="caseTitle"><button class="close" aria-label="Закрыть">×</button><small id="caseCategory"></small><h2 id="caseTitle"></h2><p id="caseDescription"></p><div id="caseDetails"></div><a id="caseVisit" class="button" target="_blank" rel="noopener">Открыть сайт <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14L14 2M3 2H14V13"/></svg></a></dialog></body></html>
