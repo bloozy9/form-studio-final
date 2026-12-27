@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="cur" id="cd"></div><div class="cur ring" id="cr"></div>
@@ -34,14 +34,19 @@
 
 <main>
   <section class="sec hero" id="hero" data-pose="0,1.12,1">
-    <span class="vline v1"></span><span class="vline v2"></span>
-    <p class="side l">Коллекция 01</p><p class="side r">Основан в 2019</p>
-    <h1 class="logo" aria-label="NOCTRA"><i>N</i><i>O</i><i>C</i><i>T</i><i>R</i><i>A</i></h1>
-    <div class="sub in">
+    <div class="edition">
+      <small>EAU DE PARFUM　 /　 COLLECTION 01</small>
+      <h1 class="logo" aria-label="NOCTRA"><i>N</i><i>O</i><i>C</i><i>T</i><i>R</i><i>A</i></h1>
       <p>Парфюм для часов после полуночи.</p>
-      <p class="vol">Eau de Parfum<br>50 мл</p>
-      <p class="hint">Прокрутите вниз</p>
     </div>
+    <div class="selector">
+      <div class="dial"><button aria-label="Предыдущий аромат" data-step="-1">←</button>
+      <div aria-live="polite"><small id="number"></small><strong id="scent"></strong></div>
+      <button aria-label="Следующий аромат" data-step="1">→</button></div>
+      <p id="accord"></p>
+      <a class="btn" href="#detail" data-link>Раскрыть аромат <span>↓</span></a>
+    </div>
+    <a class="collectionLink" href="#collection" data-link>Вся коллекция　↓</a>
   </section>
 
   <section class="sec story" id="story" data-pose="2.1,.85,.3">
@@ -59,7 +64,7 @@
     <div class="in">
       <h2 class="rv">Четыре композиции</h2>
       <p class="lead rv">Выберите аромат, и флакон примет его цвет.</p>
-      <div class="rows" id="list"></div>
+      <div class="rows" id="list"></div><a class="more" href="#detail" data-link>Ноты и стоимость　↓</a>
     </div>
   </section>
 
@@ -107,7 +112,7 @@
 <!-- CART DRAWER -->
 <div class="cart-overlay" id="cartOverlay"></div>
 
-<aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+<aside class="cart-drawer" inert data-lenis-prevent id="cartDrawer" aria-hidden="true">
   <div class="cart-head">
     <div>
       <span class="cart-kicker">NOCTRA / YOUR SELECTION</span>
@@ -137,18 +142,19 @@
     <h3>Образец 2 мл</h3>
     <p id="orderFor"></p>
     <label>Электронная почта<input type="email" id="email" required placeholder="name@mail.com"></label>
-    <div class="acts"><button type="button" class="btn" id="cancel">Закрыть</button><button type="submit" class="btn">Отправить заявку</button></div>
-    <p id="ok" role="status"></p>
+    <div class="acts"><button type="button" class="btn" id="cancel">Закрыть</button><button type="submit" class="btn">Проверить заявку</button></div>
+    <small>Демо-режим · данные не отправляются</small><p id="ok" role="status"></p>
   </form>
 </dialog>
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script src="script.js"></script>
+<script src="script.js?v=6"></script>
 <script src="noctra-polish.js"></script>
 </body>
 </html> 
+

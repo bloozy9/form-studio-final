@@ -43,6 +43,20 @@
     tilt: 0
   };
 
+  function reveal(el) {
+    if(rm || !el.animate) return;
+    el.getAnimations().forEach(a=>a.cancel());
+    el.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
+      {duration:460,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+  $$('[data-step]').forEach(b=>b.onclick=()=>pick((cur+Number(b.dataset.step)+F.length)%F.length));
+  $('.tabs').onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    const tabs=$$('.tabs button');
+    const next=tabs[(tabs.indexOf(e.target)+(e.key==='ArrowRight'?1:2))%3];
+    next.focus();next.click();
+  };
   function render() {
     const f = F[cur];
 
@@ -50,6 +64,9 @@
       r.setAttribute('aria-pressed', i === cur);
     });
 
+    $('#number').textContent='0'+(cur+1)+' / 04   ·   50 мл';
+    $('#scent').textContent=f.n;
+    $('#accord').textContent=f.t;
     $('#dName').textContent = f.n;
     $('#dDesc').textContent = f.d;
     $('#dPrice').textContent = f.p;
@@ -66,14 +83,18 @@
   }
 
   function pick(i) {
+    if(i===cur)return;
+    $('#addBtn').textContent='Добавить в корзину';
     cur = i;
+    tab='top';
+    ['#scent','#accord','#notes','#dName','#dDesc'].forEach(sel=>reveal($(sel)));
     render();
     setColor(F[i].c, F[i].n);
 
     if (window.gsap && !rm) {
       gsap.to(P, {
-        kick: P.kick + Math.PI * 2,
-        duration: 1.8,
+        kick: Math.round(P.kick/(2*Math.PI))*Math.PI*2 + Math.PI*2,
+        duration: 1.16,
         ease: 'power3.inOut',
         overwrite: 'auto'
       });
@@ -83,6 +104,7 @@
   $$('.tabs button').forEach(b => {
     b.addEventListener('click', () => {
       tab = b.dataset.tab;
+      reveal($('#notes'));
       render();
     });
   });
@@ -92,7 +114,7 @@
  /* CART */
 
 const toast = $('#toast');
-let tt;
+let tt, resetAdd;
 
 const cartItems = new Map();
 
@@ -154,6 +176,9 @@ function updateCart() {
 }
 
 function openCart() {
+  toggleMenu(false);
+  drawer.inert=false;
+  $('#cartClose').focus({preventScroll:true});
   drawer.classList.add('open');
   overlay.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
@@ -163,6 +188,8 @@ function openCart() {
 }
 
 function closeCart() {
+  drawer.inert=true;
+  $('#cartBtn').focus({preventScroll:true});
   drawer.classList.remove('open');
   overlay.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
@@ -182,6 +209,10 @@ $('#addBtn').addEventListener('click', () => {
 
   cartItems.get(cur).qty++;
   updateCart();
+  reveal($('#cartN'));
+  $('#addBtn').textContent='Добавлено · '+cartItems.get(cur).qty+' шт.';
+  clearTimeout(resetAdd);
+  resetAdd=setTimeout(()=>$('#addBtn').textContent='Добавить в корзину',1500);
   say(F[cur].n + ' добавлен в корзину');
 });
 
@@ -225,6 +256,7 @@ $('#cartCheckout').addEventListener('click', () => {
   $('#ok').textContent = '';
 
   closeCart();
+  $('#order h3').textContent='Ваш заказ';
   $('#order').showModal();
 });
 
@@ -238,6 +270,7 @@ updateCart();
     b.addEventListener('click', () => {
       $('#orderFor').textContent = 'Аромат: ' + F[cur].n;
       $('#ok').textContent = '';
+      $('#order h3').textContent='Образец 2 мл';
       dlg.showModal();
     });
   });
@@ -246,7 +279,7 @@ updateCart();
 
   $('#orderForm').addEventListener('submit', e => {
     e.preventDefault();
-    $('#ok').textContent = 'Заявка принята. Мы напишем на ' + $('#email').value + '.';
+    $('#ok').textContent = 'Заявка заполнена. Это демонстрация, письмо не отправлено.';
     $('#email').value = '';
   });
 
@@ -296,7 +329,10 @@ updateCart();
   });
 
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') toggleMenu(false);
+    if(e.key==='Escape'){
+      if(drawer.classList.contains('open'))closeCart();
+      else if(menu.classList.contains('open'))toggleMenu(false);
+    }
   });
 
   $$('[data-link]').forEach(a => {
@@ -380,7 +416,7 @@ if (fine) {
   let amber, pool;
   let modelLiquidMaterials = [];
 
-  if (window.THREE) {
+  if (window.THREE && (cv.getContext("webgl2",{alpha:true,antialias:!mobile}) || cv.getContext("webgl",{alpha:true,antialias:!mobile}))) {
     R = new THREE.WebGLRenderer({
       canvas: cv,
       antialias: !mobile,
@@ -390,7 +426,7 @@ if (fine) {
 
     R.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
     R.toneMapping = THREE.ACESFilmicToneMapping;
-    R.toneMappingExposure = 1.15;
+    R.toneMappingExposure = 1.04;
     R.outputEncoding = THREE.sRGBEncoding;
 
     S = new THREE.Scene();
@@ -621,6 +657,10 @@ if (fine) {
 const drawLabel = name => {
   lx.clearRect(0, 0, 656, 464);
 
+  lx.fillStyle='rgba(12,9,7,.94)';
+  lx.fillRect(22,28,612,414);
+  lx.strokeStyle='#c9a875';lx.lineWidth=3;
+  lx.strokeRect(32,38,592,394);
   const goldText = lx.createLinearGradient(0, 100, 0, 390);
   goldText.addColorStop(0, '#fff0c9');
   goldText.addColorStop(0.45, '#d6a65e');
@@ -688,7 +728,7 @@ const labelMaterial = new THREE.MeshBasicMaterial({
   map: lt,
   transparent: true,
   depthWrite: false,
-  side: THREE.DoubleSide,
+  side: THREE.FrontSide,
   toneMapped: false
 });
 
@@ -776,7 +816,7 @@ bottle.add(labelPlane);
 
         const fullName = `${o.name || ''} ${materialNames}`.toLowerCase();
 
-        if (/shadowmatte|shadow.?plane|ground|floor|typemesh3/.test(fullName)) {
+        if (/shadowmatte|shadow.?plane|ground|floor|typemesh3|capblack|capplastic/.test(fullName)) {
           removeMeshes.push(o);
           return;
         }
@@ -791,15 +831,15 @@ bottle.add(labelPlane);
           const replacements = sourceMaterials.map(src => {
             const mat = (src || new THREE.MeshPhysicalMaterial()).clone();
 
-            if (mat.color) mat.color.setHex(F[cur].c);
+            if (mat.color) mat.color.setHex(F[cur].c).convertSRGBToLinear().multiplyScalar(.32);
 
             if (mat.emissive) {
-              mat.emissive.setHex(F[cur].c);
-              mat.emissiveIntensity = 0.06;
+              mat.emissive.copy(mat.color);
+              mat.emissiveIntensity = 0.095;
             }
 
-            if ('metalness' in mat) mat.metalness = 0;
-            if ('roughness' in mat) mat.roughness = 0.22;
+            if ('metalness' in mat) mat.metalness = .33;
+            if ('roughness' in mat) mat.roughness = 0.13;
 
             mat.transparent = false;
             mat.opacity = 1;
@@ -851,16 +891,16 @@ bottle.add(labelPlane);
 
 const glbLabel = new THREE.Mesh(
   new THREE.PlaneGeometry(
-    size.x * 0.68,
-    size.y * 0.22
+    size.x * 0.49,
+    size.y * 0.23
   ),
   labelMaterial
 );
 
 glbLabel.position.set(
   0,
-  size.y * 0.47,
-  size.z / 2 + 0.008
+  size.y * 0.51,
+  size.z * 0.35
 );
 
 glbLabel.renderOrder = 5;
@@ -875,6 +915,16 @@ holder.add(glbLabel);
       });
 
       bottle.add(holder);
+      // Replace the detached cap in the scan with a machined stopper.
+      const stopper=new THREE.Group();
+      const lacquer=new THREE.MeshStandardMaterial({color:0x151210,metalness:.8,roughness:.22});
+      const brass=new THREE.MeshStandardMaterial({color:0xe6b574,metalness:.92,roughness:.2});
+      for(const [radius,height,y,material] of [[.33,.50,1.66,lacquer],[.335,.028,1.425,brass],[.324,.016,1.914,brass],[.25,.056,1.39,brass]]){
+        const part=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,height,64),material);
+        part.position.y=y;
+        stopper.add(part);
+      }
+      bottle.add(stopper);
       model.traverse(o => {
   if (!o.isMesh) return;
 
@@ -917,6 +967,9 @@ holder.add(glbLabel);
     const rimB = new THREE.PointLight(0x9db0ff, 2.5, 12);
     rimB.position.set(-3.5, 0, -3);
     S.add(rimB);
+    const strip=new THREE.PointLight(0xffe6c6,1.9,8);
+    strip.position.set(-2,1.6,2.4);
+    S.add(strip);
 
     S.add(new THREE.AmbientLight(0x404858, 0.35));
 
@@ -953,7 +1006,9 @@ holder.add(glbLabel);
       if (name) drawLabel(name);
 
       const c = new THREE.Color(hex);
+      const glow=c.clone();
       const targets = [liqMat, ...modelLiquidMaterials];
+      c.convertSRGBToLinear().multiplyScalar(.32);
 
       if (window.gsap && !rm) {
         targets.forEach(mat => {
@@ -973,13 +1028,13 @@ holder.add(glbLabel);
         });
 
         gsap.to(amber.color, {
-          r: c.r, g: c.g, b: c.b,
+          r: glow.r, g: glow.g, b: glow.b,
           duration: 1.4,
           ease: 'power2.out'
         });
 
         gsap.to(pool.material.color, {
-          r: c.r, g: c.g, b: c.b,
+          r: glow.r, g: glow.g, b: glow.b,
           duration: 1.4,
           ease: 'power2.out'
         });
@@ -989,8 +1044,8 @@ holder.add(glbLabel);
           if (mat.emissive) mat.emissive.copy(c);
         });
 
-        amber.color.copy(c);
-        pool.material.color.copy(c);
+        amber.color.copy(glow);
+        pool.material.color.copy(glow);
       }
     };
 
@@ -1052,23 +1107,25 @@ holder.add(glbLabel);
         `translate(-50%,-50%) translate(${P.x * u}px,${P.y * u}px) scale(${P.s})`;
 
       bottle.rotation.y =
-        (rm ? 0.5 : t * 0.16) +
-        mx * 0.18 +
+        (rm ? 0 : Math.sin(t*.42)*.19) +
+        (rm?0:mx * 0.17) +
         P.rot +
         P.kick +
         floatRot;
 
-      bottle.rotation.x = my * 0.08 + P.tilt;
+      bottle.rotation.x = (rm?0:my * 0.08) + P.tilt;
 
       pts.rotation.y = rm ? 0 : t * 0.018;
       pts.rotation.x = rm ? 0 : Math.sin(t * 0.15) * 0.035;
 
+      strip.position.x=P.x-2+(rm?0:Math.sin(t*.6)*.8+mx*.5);
       R.render(S, C);
       requestAnimationFrame(loop);
     })();
 
   } else {
     cv.style.display = 'none';
+    document.body.classList.add('still');
   }
 
   /* GSAP CINEMATIC SCROLL */
@@ -1084,15 +1141,21 @@ holder.add(glbLabel);
     */
 
    const poses = {
-  hero:        { x: 0,     y: 0,     s: 1.00, rot: 0.00, tilt: 0.00 },
+  hero:        { x: 1.35,  y: -.38,  s: 1.00, rot: 0.00, tilt: 0.00 },
   story:       { x: 1.05,  y: 0,     s: 0.82, rot: 0.35, tilt: 0.02 },
   collection:  { x: -1.35, y: 0,     s: 0.84, rot: 0.65, tilt: 0.00 },
-  detail:      { x: 0,     y: -0.04, s: 0.88, rot: 1.00, tilt: 0.00 },
+  detail:      { x: 0,     y: -0.04, s: 0.88, rot: 0.00, tilt: 0.00 },
   ingredients: { x: 1.20,  y: 0,     s: 0.82, rot: 1.35, tilt: 0.02 },
-  final:       { x: 0,     y: 0,     s: 1.04, rot: 1.65, tilt: 0.00 }
+  final:       { x: 0,     y: 0,     s: 1.04, rot: 0.12, tilt: 0.00 }
 };
 
     const mobileFactor = mobile ? 0.12 : 1;
+    const heroPose=()=>({x:innerWidth<=800?0:Math.min(2.5,innerWidth/innerHeight*.89),y:innerWidth<=800?-.05:-.38,s:innerWidth<=800?.86:1,rot:0,tilt:0});
+    Object.assign(poses.hero,heroPose());
+    addEventListener('resize',()=>{
+      Object.assign(poses.hero,heroPose());
+      if(activePose==='hero')gsap.set(P,poses.hero);
+    });
 
     let activePose = 'hero';
 
@@ -1102,8 +1165,8 @@ holder.add(glbLabel);
 
       activePose = id;
 
-      const x = p.x * mobileFactor;
-      const s = mobile ? 0.86 + (p.s - 0.86) * 0.35 : p.s;
+      const x = id==='hero'?p.x:p.x * mobileFactor;
+      const s = mobile && id!=="hero" ? 0.86 + (p.s - 0.86) * 0.35 : p.s;
 
       gsap.to(P, {
         x,
@@ -1113,7 +1176,7 @@ holder.add(glbLabel);
         tilt: p.tilt,
         duration: rm ? 0 : 1.1,
         ease: 'power2.inOut',
-        overwrite: true
+        overwrite: "auto"
       });
     };
 
@@ -1142,18 +1205,6 @@ holder.add(glbLabel);
         scrollTrigger: {
           trigger: '.hero',
           start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-
-      gsap.to('.sub', {
-        opacity: 0,
-        y: -30,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: '30% top',
           end: 'bottom top',
           scrub: true
         }
@@ -1229,7 +1280,7 @@ holder.add(glbLabel);
         delay: 0.2
       });
 
-      gsap.from('.sub p', {
+      gsap.from('.edition p, .selector', {
         opacity: 0,
         y: 15,
         duration: 1.2,
@@ -1272,15 +1323,8 @@ holder.add(glbLabel);
 
     /* INITIAL POSE */
 
-    gsap.set(P, {
-      x: 0,
-      y: 0,
-      s: 1,
-      rot: 0,
-      tilt: 0
-    });
-
-    activePose = 'hero';
+    gsap.set(P,poses.hero);
+    activePose = "hero";
 
     ScrollTrigger.refresh();
   }
