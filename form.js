@@ -307,36 +307,152 @@ const canvas=$('canvas');
 if(canvas){
  const clock=()=>$('time').textContent=new Date().toLocaleTimeString('ru-RU');
  clock();setInterval(clock,1000);
- // A twisted loop built from elliptical glass fins in depth order
- const ctx=canvas.getContext('2d');
- const {sin,cos,PI}=Math;
- function point(u,v){
-  const r=330+55*cos(3*u+.8), twist=1.5*u+.4;
-  const a=185*cos(v), b=87*sin(v);
-  const d=r+a*cos(twist)-b*sin(twist);
-  const z=150*sin(3*u+.8)+a*sin(twist)+b*cos(twist);
-  return [560+d*cos(u),555+d*sin(u)*.86-z*.51,z*.86+d*sin(u)*.51];
+ canvas.style.animation='none';
+ try{sculpture(canvas)}catch(error){
+  console.warn('Static sculpture',error);
+  const still=new Image();
+  still.src='loop.webp';
+  still.alt='';
+  still.style.width='100%';
+  canvas.replaceWith(still);
  }
- function draw(){
-  const rings=Array.from({length:220},(_,i)=>{
-   const u=2*PI*i/220;
-   const pts=Array.from({length:48},(_,k)=>point(u,k*PI/24));
-   return {pts,z:(pts[0][2]+pts[24][2])/2,u}
-  }).sort((a,b)=>a.z-b.z);
-  for(const {pts,z,u} of rings){
-   const [x,y]=pts[0], [X,Y]=pts[24];
-   const g=ctx.createLinearGradient(x,y,X,Y);
-   const light=.5+.5*cos(u*3+.4);
-   ['#d6f5ff','#618aff','#2345ed','#081455','#05092b','#203bd4','#88ccff'].forEach((c,i)=>g.addColorStop([0,.09,.28,.51,.73,.92,1][i],c));
-   ctx.beginPath();pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();
-   ctx.globalAlpha=.86;ctx.fillStyle=g;ctx.fill();
-   ctx.globalAlpha=Math.max(.04,.31-z*.0006);ctx.fillStyle='#02051c';ctx.fill();
-   ctx.globalAlpha=.28+light*.53;ctx.lineWidth=1.55;ctx.strokeStyle=g;ctx.stroke();
+}
+
+function sculpture(el){
+ const gl=el.getContext('webgl',{alpha:true,antialias:true});
+ if(!gl)throw Error('WebGL unavailable');
+ const program=gl.createProgram();
+ function shader(type,source){
+  const s=gl.createShader(type);
+  gl.shaderSource(s,source);
+  gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(program,s);
+ }
+ shader(gl.VERTEX_SHADER,`
+ attribute vec3 vertex,axis;
+ attribute float occlusion;
+ uniform vec3 angles;
+ varying vec3 normal,position;
+ varying float shade;
+ mat2 rot(float t){return mat2(cos(t),sin(t),-sin(t),cos(t));}
+ vec3 orient(vec3 p){
+  p.xy=rot(angles.z)*p.xy;
+  p.yz=rot(angles.x)*p.yz;
+  p.xz=rot(angles.y)*p.xz;
+  return p;
+ }
+ void main(){
+  normal=orient(axis);
+  position=orient(vertex);
+  shade=occlusion;
+  float w=1.-position.z*.045;
+  gl_Position=vec4(position.xy/4.06,-position.z*.18,w);
+ }`);
+ shader(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ varying vec3 normal,position;
+ varying float shade;
+ float stripe(float d,float w){return exp(-d*d/(w*w));}
+ void main(){
+  vec3 n=normalize(normal);
+  vec3 eye=normalize(vec3(0.,0.,22.)-position);
+  vec3 r=reflect(-eye,n);
+  float rim=pow(1.-clamp(dot(n,eye),0.,1.),3.);
+  float light=dot(n,normalize(vec3(-.6,.9,.45)));
+  float band=r.y+.32*r.x+.12*r.z;
+  vec3 c=vec3(.008,.015,.07)+vec3(.035,.12,.76)*smoothstep(-.4,.95,light);
+  c+=vec3(.16,.33,1.)*stripe(band-.62,.32);
+  c+=vec3(.67,.8,1.)*stripe(band-.72,.082)*(.68+.32*r.z);
+  c+=vec3(.29,.48,.9)*stripe(band-.39,.022);
+  c+=vec3(.11,.2,.86)*stripe(r.x+.3*r.y-.85,.17);
+  c+=vec3(.9,.95,1.)*stripe(r.x+.3*r.y-.91,.038)*smoothstep(-.55,.5,r.z);
+  c+=vec3(.08,.2,.93)*stripe(band+.82,.18);
+  c+=vec3(.38,.72,1.)*stripe(band+.91,.026);
+  c+=rim*vec3(.42,.69,1.);
+  c*=clamp(shade,.17,1.)*(.83+.14*position.z);
+  gl_FragColor=vec4(c,1.);
+ }`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ // Precompute the tube and ambient occlusion once. Only orientation and light change per frame.
+ const rows=224,cols=56,vertices=[],indices=[];
+ const {sin,cos,hypot,PI}=Math;
+ const path=u=>[sin(u)+2*sin(2*u),cos(u)-2*cos(2*u),-1.10*sin(3*u)];
+ const samples=Array.from({length:16},(_,i)=>path(PI*i/8));
+ for(let i=0;i<=rows;i++){
+  const u=i*2*PI/rows,[cx,cy,cz]=path(u);
+  const dx=cos(u)+4*cos(2*u),dy=-sin(u)+4*sin(2*u),dz=-3.3*cos(3*u);
+  const length=hypot(dx,dy,dz),ax=dy/hypot(dx,dy),ay=-dx/hypot(dx,dy);
+  const bx=-dz*ay/length,by=dz*ax/length,bz=(dx*ay-dy*ax)/length;
+  const c=cos(1.5*u+.6),s=sin(1.5*u+.6);
+  for(let j=0;j<=cols;j++){
+   const v=j*2*PI/cols,a=.78*cos(v),b=.66*sin(v);
+   const h=c*a-s*b,k=s*a+c*b;
+   const x=cx+h*ax+k*bx,y=cy+h*ay+k*by,z=cz+k*bz;
+   vertices.push(x,y,z,0,0,0,1);
+   if(i<rows&&j<cols){
+    const l=i*(cols+1)+j,r=l+cols+1;
+    indices.push(l,r,l+1,r,r+1,l+1);
+   }
   }
  }
- if(ctx)draw();
- const art=$('.art');
- $('#home').onpointermove=e=>{
-  if(!motion.matches&&e.pointerType==='mouse')art.style.transform='perspective(1000px) rotateY('+((e.clientX/innerWidth-.5)*32)+'deg) rotateX('+((.5-e.clientY/innerHeight)*32)+'deg)';
+ const index=(i,j)=>((i<0?rows-1:i>rows?1:i)*(cols+1)+(j+cols)%cols)*7;
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+  const o=(i*(cols+1)+j)*7,l=index(i-1,i===0?j+cols/2:j),r=index(i+1,i===rows?j+cols/2:j),d=index(i,j-1),u=index(i,j+1);
+  const v=vertices;
+  const ax=v[r]-v[l],ay=v[r+1]-v[l+1],az=v[r+2]-v[l+2];
+  const bx=v[u]-v[d],by=v[u+1]-v[d+1],bz=v[u+2]-v[d+2];
+  let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx;
+  const [cx,cy,cz]=path(i*2*PI/rows);
+  const len=hypot(x,y,z)*Math.sign(x*(v[o]-cx)+y*(v[o+1]-cy)+z*(v[o+2]-cz));
+  v[o+3]=x/=len;v[o+4]=y/=len;v[o+5]=z/=len;
+  for(const sample of samples){
+   const a=sample[0]-v[o],b=sample[1]-v[o+1],c=sample[2]-v[o+2],dist=a*a+b*b+c*c;
+   v[o+6]-=.46*Math.max(a*x+b*y+c*z,0)/(Math.sqrt(dist)*(.25+dist));
+  }
+ }
+ function buffer(target,data){
+  gl.bindBuffer(target,gl.createBuffer());
+  gl.bufferData(target,data,gl.STATIC_DRAW);
+ }
+ buffer(gl.ARRAY_BUFFER,new Float32Array(vertices));
+ buffer(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices));
+ const angles=gl.getUniformLocation(program,'angles');
+ for(const [name,count,offset] of [['vertex',3,0],['axis',3,12],['occlusion',1,24]]){
+  const attr=gl.getAttribLocation(program,name);
+  gl.enableVertexAttribArray(attr);
+  gl.vertexAttribPointer(attr,count,gl.FLOAT,false,28,offset);
+ }
+ gl.enable(gl.DEPTH_TEST);
+ let x=0,y=0,tx=0,ty=0,t=0,last=0,frame=0,visible=true;
+ function render(now){
+  frame=0;
+  if(!visible||document.hidden)return;
+  if(!motion.matches&&last&&now-last<32){frame=requestAnimationFrame(render);return}
+  t+=Math.min(.05,(now-last)/1000);last=now;
+  x+=(tx-x)*.095;y+=(ty-y)*.095;
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  if(motion.matches)gl.uniform3f(angles,.27,-.28,.34);
+  else gl.uniform3f(angles,.27+.44*Math.sin(.46*t)+y,-.28+.5*Math.sin(.33*t)+x,.34+.12*t);
+  gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+  if(!motion.matches)frame=requestAnimationFrame(render);
+ }
+ function resume(){if(!frame)frame=requestAnimationFrame(render)}
+ const home=$('#home');
+ home.onpointermove=e=>{
+  if(e.pointerType==='mouse'){tx=(.5-e.clientX/innerWidth)*1.3;ty=(e.clientY/innerHeight-.5)*1.2}
  };
+ home.onpointerleave=()=>{tx=ty=0};
+ new ResizeObserver(()=>{
+  const size=Math.min(1080,Math.round(el.clientWidth*Math.min(devicePixelRatio*1.3,2)));
+  if(size&&el.width!==size){el.width=el.height=size;gl.viewport(0,0,size,size);resume()}
+ }).observe(el);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()}).observe(el);
+ motion.addEventListener('change',resume);
+ document.addEventListener('visibilitychange',resume);
+ el.addEventListener('webglcontextlost',e=>{e.preventDefault();visible=false});
+ el.addEventListener('webglcontextrestored',()=>{el.style.visibility='hidden';el.parentNode.style.background='url(loop.webp) center/contain no-repeat'},{once:true});
+ resume();
 }
