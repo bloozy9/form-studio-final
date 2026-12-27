@@ -456,3 +456,70 @@ function sculpture(el){
  el.addEventListener('webglcontextrestored',()=>{el.style.visibility='hidden';el.parentNode.style.background='url(loop.webp) center/contain no-repeat'},{once:true});
  resume();
 }
+
+
+// One live preview at a time. The cover remains a direct project link.
+let preview=null;
+function stopPreview(){
+ if(!preview)return;
+ const {frame,button,timer}=preview;
+ clearTimeout(timer);
+ frame?.remove();
+ button.textContent='▷ Превью';
+ button.setAttribute('aria-pressed','false');
+ preview=null;
+}
+const previewWatch=new IntersectionObserver(items=>{
+ for(const item of items)if(!item.isIntersecting&&preview?.cover===item.target)stopPreview();
+});
+document.querySelectorAll('article .cover').forEach(cover=>{
+ const button=document.createElement('button');
+ button.className='preview';
+ button.textContent='▷ Превью';
+ button.setAttribute('aria-pressed','false');
+ button.setAttribute('aria-label','Превью '+cover.closest('article').querySelector('h3').textContent);
+ cover.after(button);
+ previewWatch.observe(cover);
+ function start(manual){
+  stopPreview();
+  const state=preview={cover,button,manual};
+  state.timer=setTimeout(()=>{
+   const frame=state.frame=document.createElement('iframe');
+   frame.title=button.getAttribute('aria-label');
+   frame.tabIndex=-1;
+   frame.inert=true;
+   frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+   frame.src=cover.href;
+   button.textContent='Загрузка…';
+   button.setAttribute('aria-pressed','true');
+   frame.onload=()=>{
+    if(preview!==state||!frame.isConnected)return;
+    const win=frame.contentWindow;
+    button.textContent='× Закрыть';
+    frame.classList.add('live');
+    if(motion.matches)return;
+    const begin=performance.now()+3600;
+    function scroll(now){
+     if(preview!==state||!frame.isConnected)return;
+     const t=Math.max(0,Math.min(1,(now-begin)/17000));
+     win.scrollTo({top:(win.document.documentElement.scrollHeight-win.innerHeight)*(.5-.5*Math.cos(t*Math.PI)),behavior:'instant'});
+     if(t<1)requestAnimationFrame(scroll);
+    }
+    requestAnimationFrame(scroll);
+   };
+   cover.append(frame);
+  },manual?0:450);
+ }
+ button.onclick=()=>preview?.cover===cover?stopPreview():start(true);
+ cover.onpointerenter=e=>{
+  if(e.pointerType==='mouse'&&!motion.matches&&!navigator.connection?.saveData&&preview?.cover!==cover)start(false);
+ };
+ cover.parentElement.onpointerleave=()=>{if(preview?.cover===cover&&!preview.manual)stopPreview()};
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopPreview()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
+document.addEventListener('click',e=>{if(!e.target.closest('.preview,.cover'))stopPreview()});
+if(priceElement&&!motion.matches)new MutationObserver(()=>{
+ priceElement.getAnimations().forEach(a=>a.cancel());
+ priceElement.animate([{transform:'translateY(7px)',color:'#89afff'},{transform:'none',color:'#fff'}],{duration:380});
+}).observe(priceElement,{childList:true});

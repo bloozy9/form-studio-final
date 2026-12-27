@@ -8,33 +8,15 @@
 <title>OBSIDIAN — Automotive Atelier</title>
 <meta name="description" content="OBSIDIAN Automotive Atelier — детейлинг, защита и эстетика автомобилей.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
 
 </head>
 
-<body class="loading">
-<div class="preloader" id="preloader">
-  <div class="preloader-inner">
-    <div class="loader-orbit"><i></i><i></i><i></i><b></b></div>
-    <div class="preloader-logo">OBSIDIAN<span>.</span></div>
-    <div class="preloader-caption">AUTOMOTIVE ATELIER <span>—</span> INITIALIZING</div>
-    <div class="preloader-line"><i></i></div>
-    <div class="preloader-count" id="loaderCount">00</div>
-  </div>
-</div>
-
+<body>
 <div class="progress" id="progress"></div>
-<canvas class="cursor-waves" id="cursorWaves" aria-hidden="true"></canvas>
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-<div class="cursor-core" id="cursorCore" aria-hidden="true"></div>
-
-
 <header class="header" id="header">
   <div class="container nav">
     <a class="logo" href="#home">OBSIDIAN<span>.</span></a>
@@ -45,8 +27,8 @@
       <a href="#works">Проекты</a>
       <a href="#contact">Контакты</a>
     </nav>
-    <a class="nav-phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+    <a class="nav-phone" href="#contact">Записаться ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Меню">☰</button>
   </div>
 </header>
 
@@ -54,34 +36,18 @@
 <!-- 01 HERO -->
 <section class="hero" id="home">
   <div class="hero-bg" id="heroBg"></div>
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=90" aria-hidden="true">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=90" aria-hidden="true">
     <source src="https://www.pexels.com/download/video/13643105/" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
 
   <div class="container hero-content">
-    <div class="eyebrow hero-label">AUTOMOTIVE ATELIER <span class="label-divider">/</span> EST. 2020</div>
-    <h1 class="hero-title">
-      <span class="line"><span>ХАРАКТЕР</span></span>
-      <span class="line gold-line"><span>В КАЖДОЙ</span></span>
-      <span class="line"><span>ДЕТАЛИ.</span></span>
-    </h1>
-    <p class="hero-text">
-      Не просто уход за автомобилем — точная работа с его характером.
-      Глубокий блеск, безупречные поверхности и защита,
-      которую видно в каждой детали.
-    </p>
-    <div class="hero-buttons">
-      <a href="#contact" class="btn"><span>Обсудить проект</span><strong aria-hidden="true"></strong></a>
-      <a href="#works" class="btn btn-outline"><span>Исследовать работы</span><strong aria-hidden="true"></strong></a>
-    </div>
-  </div>
-
-  <div class="container hero-meta">
-    <small>01 — 10 / OBSIDIAN AUTOMOTIVE</small>
-    <div class="scroll-indicator"><i></i><span>SCROLL TO EXPLORE</span></div>
-  </div>
-</section>
+ <div class="over"><span>ДЕТЕЙЛИНГ &amp; ТЮНИНГ</span><span>АВТОМОБИЛЬНОЕ АТЕЛЬЕ</span></div>
+ <h1 class="hero-title">OBSIDIAN</h1>
+ <div class="lead"><p>Сохраняем глубину цвета и защищаем кузов. От первой полировки до полной оклейки плёнкой.</p>
+ <button id="play"><i></i> Смотреть серию</button>
+ <a class="btn" href="#contact">Обсудить проект</a></div>
+</div></section>
 
 <!-- TICKER -->
 <div class="ticker">
@@ -315,7 +281,7 @@
 
   <div class="container gallery-foot">
     <span>VISUAL ARCHIVE / OBSIDIAN</span>
-    <span>ПРОКРУТИТЕ, ЧТОБЫ ИССЛЕДОВАТЬ →</span>
+    <span><button id="prev" aria-label="Предыдущий кадр">←</button> <button id="next" aria-label="Следующий кадр">→</button></span>
   </div>
   <div class="container" style="margin-top:30px">
     <p class="form-note">Изображения в этой демонстрационной галерее — визуальные референсы, а не подтверждённые проекты студии.</p>
@@ -446,20 +412,7 @@
         Расскажите нам о своём автомобиле и задаче.
         Обсудим варианты и подберём подходящее решение.
       </p>
-      <div class="contact-details">
-        <div class="contact-detail">
-          <small>Телефон</small>
-          <a href="tel:+70000000000">+7 (000) 000-00-00</a>
-        </div>
-        <div class="contact-detail">
-          <small>Telegram</small>
-          <a href="https://t.me/your_username" target="_blank" rel="noopener">Написать в Telegram ↗</a>
-        </div>
-        <div class="contact-detail">
-          <small>Адрес</small>
-          <p>Укажите адрес студии</p>
-        </div>
-      </div>
+      <div class="contact-details"><a href="../index.html#works">← Вернуться в FORM Studio</a></div>
     </div>
 
     <form class="contact-form js-reveal" id="contactForm">
@@ -517,7 +470,7 @@
   </div>
 </footer>
 
-<div class="modal" id="serviceModal">
+<dialog class="modal" id="serviceModal" aria-labelledby="modalTitle">
   <div class="modal-box">
     <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
     <div class="eyebrow">OBSIDIAN / SERVICE</div>
@@ -525,278 +478,9 @@
     <p id="modalText"></p>
     <a href="#contact" class="btn" id="modalLink"><span>Обсудить услугу</span><strong aria-hidden="true"></strong></a>
   </div>
-</div>
-
-<script>
-/* PRELOADER */
-window.addEventListener('load',()=>{
-  const loader=document.getElementById('loaderCount');
-  const started=performance.now();
-  const tick=()=>{
-    const value=Math.min(100,Math.round((performance.now()-started)/15));
-    if(loader)loader.textContent=String(value).padStart(2,'0');
-    if(value<100)requestAnimationFrame(tick);
-    else setTimeout(()=>{
-      document.getElementById('preloader').classList.add('done');
-      document.body.classList.remove('loading');
-      startIntro();
-    },220);
-  };
-  requestAnimationFrame(tick);
-});
-
-/* CURSOR LIGHT — soft spotlight with subtle chromatic ripples on dark surfaces. */
-(()=>{
-  if(!matchMedia('(pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const canvas=document.getElementById('cursorWaves');
-  const glow=document.getElementById('cursorGlow');
-  const core=document.getElementById('cursorCore');
-  if(!canvas||!glow||!core) return;
-  const ctx=canvas.getContext('2d');
-  let w=0,h=0,dpr=1,px=-200,py=-200,visible=false;
-  const ripples=[];
-  const resize=()=>{dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};
-  resize();addEventListener('resize',resize,{passive:true});
-  addEventListener('pointermove',e=>{
-    px=e.clientX;py=e.clientY;visible=true;
-    glow.style.setProperty('--x',px+'px');glow.style.setProperty('--y',py+'px');
-    core.style.setProperty('--x',px+'px');core.style.setProperty('--y',py+'px');
-    const target=e.target;
-    const overText=!!target.closest('a,button,h1,h2,h3,h4,p,span,small,label,.eyebrow,.gallery-caption');
-    core.classList.toggle('is-text',overText);
-    glow.classList.toggle('is-text',overText);
-    if(ripples.length<30 && Math.random()>.62) ripples.push({x:px,y:py,r:8,life:1,hue:(performance.now()*.035)%360});
-  },{passive:true});
-  addEventListener('pointerleave',()=>{visible=false;core.classList.remove('is-text');glow.classList.remove('is-text')});
-  const draw=()=>{
-    ctx.clearRect(0,0,w,h);
-    // Faint luminous rings dissolve behind the pointer instead of covering the page.
-    for(let i=ripples.length-1;i>=0;i--){const p=ripples[i];p.r+=1.05;p.life-=.012;
-      if(p.life<=0){ripples.splice(i,1);continue;}
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.strokeStyle=`hsla(${p.hue},88%,66%,${p.life*.13})`;ctx.lineWidth=1.1;ctx.shadowBlur=15;ctx.shadowColor=`hsla(${p.hue},90%,60%,${p.life*.22})`;ctx.stroke();
-    }
-    ctx.shadowBlur=0;requestAnimationFrame(draw);
-  };draw();
-  document.body.classList.add('cursor-enhanced');
-})();
-
-/* HEADER */
-const header=document.getElementById('header');
-const progress=document.getElementById('progress');
-
-window.addEventListener('scroll',()=>{
-  header.classList.toggle('scrolled',window.scrollY>60);
-  const max=document.documentElement.scrollHeight-window.innerHeight;
-  const pct=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
-  progress.style.width=(pct*100)+'%';
-},{passive:true});
-
-/* MOBILE MENU */
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-
-function closeMenu(){
-  navLinks.classList.remove('open');
-  document.body.classList.remove('menu-open');
-  menuBtn.textContent='☰';
-}
-menuBtn.addEventListener('click',()=>{
-  const opened=navLinks.classList.toggle('open');
-  document.body.classList.toggle('menu-open',opened);
-  menuBtn.textContent=opened?'×':'☰';
-});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-
-/* IMAGE MOTION — each photograph comes alive once as it enters the viewport. */
-const motionImages=document.querySelectorAll('.motion-image');
-const cinematicPanels=document.querySelectorAll('.offer,.feature-bg');
-if('IntersectionObserver' in window){
-  const imageObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add(entry.target.classList.contains('motion-image')?'image-arrive':'panel-arrive');imageObserver.unobserve(entry.target);}
-    });
-  },{threshold:.18,rootMargin:'0px 0px -8% 0px'});
-  motionImages.forEach(img=>imageObserver.observe(img));
-  cinematicPanels.forEach(panel=>imageObserver.observe(panel));
-}else{motionImages.forEach(img=>img.classList.add('image-arrive'));cinematicPanels.forEach(panel=>panel.classList.add('panel-arrive'));}
-
-
-/* Cursor trail removed: clean pointer, no particles or glow. */
-
-/* SERVICE MODALS */
-const modal=document.getElementById('serviceModal');
-const modalTitle=document.getElementById('modalTitle');
-const modalText=document.getElementById('modalText');
-
-document.querySelectorAll('.service-card').forEach(card=>{
-  card.addEventListener('click',()=>{
-    modalTitle.textContent=card.dataset.title;
-    modalText.textContent=card.dataset.description;
-    modal.classList.add('active');
-  });
-});
-document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('active'));
-modal.addEventListener('click',e=>{
-  if(e.target===modal)modal.classList.remove('active');
-});
-document.getElementById('modalLink').addEventListener('click',()=>modal.classList.remove('active'));
-
-/* FORM */
-document.getElementById('contactForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const data=new FormData(e.currentTarget);
-  const body=encodeURIComponent(
-    `Имя: ${data.get('name')}\nКонтакт: ${data.get('phone')}\nУслуга: ${data.get('service')}\nКомментарий: ${data.get('message')}`
-  );
-  // Замени адрес на реальную почту студии.
-  location.href=`mailto:your@email.com?subject=${encodeURIComponent('Заявка OBSIDIAN')}&body=${body}`;
-});
-
-/* GSAP */
-function startIntro(){
-  if(!window.gsap||!window.ScrollTrigger){
-    document.querySelectorAll('.js-reveal').forEach(el=>{
-      el.style.opacity=1;
-      el.style.transform='none';
-    });
-    return;
-  }
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const intro=gsap.timeline({defaults:{ease:'power4.out'}});
-  intro
-    .from('.hero-label',{opacity:0,y:25,duration:.8})
-    .from('.hero-title .line span',{yPercent:120,duration:1.15,stagger:.13},'-=.35')
-    .from('.hero-text',{opacity:0,y:25,duration:.8},'-=.55')
-    .from('.hero-buttons',{opacity:0,y:20,duration:.8},'-=.55')
-    .from('.hero-meta',{opacity:0,duration:.8},'-=.45');
-
-  // Reveal sections
-  gsap.utils.toArray('.js-reveal').forEach(el=>{
-    gsap.fromTo(el,
-      {opacity:0,y:45},
-      {
-        opacity:1,y:0,duration:1,ease:'power3.out',
-        scrollTrigger:{trigger:el,start:'top 88%',once:true}
-      }
-    );
-  });
-
-  // Parallax hero
-  gsap.to('#heroBg',{
-    yPercent:18,ease:'none',
-    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}
-  });
-
-  // Feature background parallax
-  gsap.to('#featureBg',{
-    yPercent:12,ease:'none',
-    scrollTrigger:{trigger:'.feature',start:'top bottom',end:'bottom top',scrub:1}
-  });
-
-  // Horizontal gallery on desktop
-  if(window.innerWidth>900){
-    const track=document.getElementById('galleryTrack');
-    const distance=()=>Math.max(0,track.scrollWidth-window.innerWidth);
-    gsap.to(track,{
-      x:()=>-distance(),
-      ease:'none',
-      scrollTrigger:{
-        trigger:'.gallery',
-        start:'top top',
-        end:()=>'+='+distance(),
-        pin:true,
-        scrub:1,
-        invalidateOnRefresh:true
-      }
-    });
-  }
-
-  // Editorial motion: the philosophy image and gallery panels drift at different speeds.
-  if(window.innerWidth>700){
-    gsap.to('.intro-photo img',{yPercent:-7,ease:'none',scrollTrigger:{trigger:'.intro-bottom',start:'top bottom',end:'bottom top',scrub:1.2}});
-    gsap.utils.toArray('.gallery-card').forEach((card,i)=>{
-      gsap.fromTo(card,{y:i%2?34:-24,rotateZ:i%2?1.2:-1.2},{y:i%2?-18:18,rotateZ:0,ease:'none',scrollTrigger:{trigger:'.gallery',start:'top bottom',end:'bottom top',scrub:1.3}});
-    });
-    gsap.to('.feature-bg',{scale:1.16,ease:'none',scrollTrigger:{trigger:'.feature',start:'top bottom',end:'bottom top',scrub:1.4}});
-  }
-
-  // Counter animation
-  document.querySelectorAll('.counter').forEach(counter=>{
-    const target=Number(counter.dataset.target);
-    ScrollTrigger.create({
-      trigger:counter,
-      start:'top 90%',
-      once:true,
-      onEnter:()=>{
-        gsap.fromTo({value:0},{value:target},{
-          duration:1.8,ease:'power2.out',
-          onUpdate:function(){
-            counter.textContent=Math.round(this.targets()[0].value);
-          }
-        });
-      }
-    });
-  });
-
-  // Subtle service card movement
-  if(matchMedia('(pointer:fine)').matches){
-    document.querySelectorAll('.service-card').forEach(card=>{
-      card.addEventListener('mousemove',e=>{
-        const rect=card.getBoundingClientRect();
-        const x=(e.clientX-rect.left)/rect.width-.5;
-        const y=(e.clientY-rect.top)/rect.height-.5;
-        const img=card.querySelector('img');
-        gsap.to(img,{x:x*12,y:y*12,duration:.5,ease:'power2.out'});
-      });
-      card.addEventListener('mouseleave',()=>{
-        gsap.to(card.querySelector('img'),{x:0,y:0,duration:.6});
-      });
-    });
-  }
-
-  ScrollTrigger.refresh();
-}
-
-/* OBSIDIAN INTERACTIONS — editorial motion */
-document.querySelectorAll('.service-card').forEach(card=>{
-  card.addEventListener('keydown', event=>{
-    if(event.key==='Enter' || event.key===' '){ event.preventDefault(); card.click(); }
-  });
-});
-
-const heroVideo=document.querySelector('.hero-video');
-if(heroVideo){
-  heroVideo.addEventListener('error',()=>heroVideo.classList.add('video-failed'));
-  heroVideo.addEventListener('canplay',()=>{
-    heroVideo.classList.add('video-ready');
-    heroVideo.playbackRate = 0.78;
-  });
-  heroVideo.addEventListener('loadedmetadata',()=>{ heroVideo.playbackRate = 0.78; });
-}
-
-// A subtle magnetic response on interactive cards, without cursor particles.
-if(window.matchMedia('(pointer:fine)').matches){
-  document.querySelectorAll('.offer, .process-step').forEach(card=>{
-    card.addEventListener('pointermove', event=>{
-      const r=card.getBoundingClientRect();
-      card.style.setProperty('--pointer-x', `${event.clientX-r.left}px`);
-      card.style.setProperty('--pointer-y', `${event.clientY-r.top}px`);
-    });
-  });
-}
-
-/* SAFETY: reveal content if script fails */
-setTimeout(()=>{
-  document.querySelectorAll('.js-reveal').forEach(el=>{
-    if(getComputedStyle(el).opacity==='0'){
-      el.style.opacity='1';
-      el.style.transform='none';
-    }
-  });
-},3500);
-</script>
-</body>
-</html>
+</dialog>
+<dialog id="reel" aria-label="Серия фотографий">
+ <button id="exit" aria-label="Закрыть">×</button><img alt="">
+ <div><button id="back" aria-label="Назад">←</button><span></span><button id="pause">Пауза</button><button id="forward" aria-label="Далее">→</button></div>
+</dialog>
+<script src="atelier.js?v=7"></script></body></html>

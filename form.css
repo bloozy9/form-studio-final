@@ -163,3 +163,21 @@ a.line:after{content:'→';transform:rotate(-45deg)}
  .intro{font-size:min(4vw,16px)}
 }
 @media(min-width:741px) and (max-width:950px){.actions{right:3%}.intro{top:48%;font-size:14px}.art{width:58vw}}
+
+article[data-category]{position:relative}
+.preview{position:absolute;z-index:2;right:12px;top:12px;font-size:13px;border:1px solid #fff5;background:#0b0b0dd9;backdrop-filter:blur(10px);padding:11px 16px;border-radius:30px}
+.preview:hover,.preview[aria-pressed=true]{color:white;background:#345aff}
+.cover iframe{position:absolute;inset:0;width:250%;height:250%;border:0;transform-origin:0 0;transform:scale(.4);pointer-events:none;background:#111;opacity:0;transition:opacity .55s}
+.cover iframe.live{opacity:1}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.points p{border-top:1px solid #aaa;padding:22px 0;font-size:18px}
+.points b{display:block;color:#111;font-size:clamp(20px,2vw,34px);letter-spacing:-.05em;margin-bottom:16px}
+#why{padding-bottom:0}
+@media(max-width:740px){.points{grid-template-columns:1fr;gap:0}.preview{padding:10px 14px}}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-new(root){animation:pageIn .55s var(--ease)}
+ @keyframes pageIn{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+ .art{animation:unfold 1.15s var(--ease)}
+ @keyframes unfold{from{clip-path:circle(0%);opacity:.2}to{clip-path:circle(75%);opacity:1}}
+}
