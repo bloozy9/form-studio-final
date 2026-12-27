@@ -24,3 +24,9 @@
 .market .sectors{margin:0 0 55px}
 .market .sectors h2{margin-bottom:20px;font-size:26px}
 @media(max-width:850px){.market .lead,.market .info{grid-template-columns:100%;gap:30px}.market .mast{font-size:14px}.market .lead h1{font-size:clamp(36px,10vw,76px)}.market .caption{gap:8px}.market .links{gap:12px}.market .button{padding:13px 18px;font-size:14px}}
+.metricPanel{position:fixed;z-index:500;bottom:14px;left:14px;width:min(385px,100% - 28px);padding:16px;background:#17171b;color:white;box-shadow:0 10px 40px #0005;border:1px solid #ffffff36;border-radius:14px;font:500 13px/1.45 M,Arial,sans-serif;letter-spacing:normal}
+.metricPanel[hidden]{display:none}
+.metricPanel a{text-decoration:underline}
+.metricPanel button{display:inline-block;margin:12px 10px 0 0;padding:10px 15px;border:1px solid #aaa;border-radius:26px;font-size:13px}
+.metricPanel button:hover,.metricPanel button:focus-visible{background:white;color:black}
+.metricSettings{display:block;color:#b5b5bb;margin:0 auto 20px;font-size:13px;text-decoration:underline;padding:10px}

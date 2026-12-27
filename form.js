@@ -116,6 +116,7 @@ estimateButton?.addEventListener("click", () => {
     `Предварительная стоимость: от ${price.toLocaleString("ru-RU")} ₽`
   ].join("\n");
 
+  window.ym?.(116006901,'reachGoal','estimate_open');
   window.open(
     `https://t.me/bloozy9?text=${encodeURIComponent(message)}`,
     "_blank",
@@ -152,6 +153,7 @@ requestForm?.addEventListener("submit", event => {
       "Открываем Telegram с подготовленной заявкой...";
   }
 
+  window.ym?.(116006901,'reachGoal','brief_open');
   window.open(
     `https://t.me/bloozy9?text=${encodeURIComponent(message)}`,
     "_blank",
