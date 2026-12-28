@@ -194,3 +194,74 @@ article[data-category]{position:relative}
 .brief button{margin:4px 16px 8px 0}
 .brief .summary{margin-bottom:20px;color:white}
 @media(max-width:500px){.brief .button{width:100%;margin-right:0}}
+
+/* Phone layouts */
+@media(max-width:740px), (min-width:741px) and (max-width:950px) and (max-height:500px){
+ #home:before{pointer-events:none;z-index:-2}
+ header{height:64px;gap:8px}
+ header .talk{font-size:clamp(11px,3.2vw,14px)}
+ #menuToggle{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-weight:650}
+ #menuToggle:after{content:"";width:16px;height:5px;border-block:1.5px solid;transition:transform .35s var(--ease)}
+ #menuToggle[aria-expanded=true]:after{transform:rotate(90deg)}
+ nav{inset:63px 0 auto;max-height:calc(100dvh - 63px);overscroll-behavior:contain;gap:0;justify-content:stretch;padding:10px 5vw 22px;box-shadow:0 20px 30px #0005}
+ nav a{padding:10px 0;border-top:1px solid var(--line);font-size:clamp(21px,6.6vw,32px)}
+ nav.open a{animation:rise .45s var(--ease) backwards}
+ nav a:nth-child(n+3){animation-delay:.06s}
+ nav a:nth-child(n+5){animation-delay:.12s}
+ #home{--type:clamp(36px,min(12.6vw,6.4svh),64px);height:auto;min-height:100svh;display:grid;grid-template-columns:100%;grid-template-rows:minmax(290px,1fr) auto auto auto;padding:84px 5vw 22px;gap:18px}
+ #home h1{position:relative;display:flex;flex-direction:column;grid-area:1/1;font-size:var(--type);line-height:1.02;letter-spacing:-.075em;flex:1}
+ #home h1 span{position:static;font-size:inherit;text-shadow:0 2px 18px #09091599}
+ #home h1 span:nth-child(2){align-self:flex-end}
+ #home h1 span:last-child{margin-top:auto}
+ #home .art{position:relative;grid-area:1/1;inset:auto;align-self:stretch;width:100%;margin:0;aspect-ratio:auto;container-type:size}
+ #home .art :is(img,canvas){position:absolute;inset:calc(var(--type)*.85) -5% 0;margin:auto;max-width:68%;max-width:min(100%,calc(100cqh - var(--type)*2.1));height:auto}
+ #home .intro,#home .actions,#home .base{position:static;width:100%;margin:0 auto;max-width:510px}
+ #home .intro{font-size:clamp(14px,3.9vw,17px);line-height:1.48;text-wrap:pretty}
+ #home .actions{display:flex;gap:8px}
+ #home .actions a{flex:1;padding-inline:0;white-space:nowrap}
+ #home .base a{display:none}
+ #home .base{font-size:clamp(10px,2.85vw,13px)}
+ #home h1{width:min(100%,560px);margin-inline:auto;align-self:stretch}
+ #home .intro{inset:auto}
+ #home .metricPanel a{position:relative}
+ .art canvas{display:block}
+ #home .actions a{font-size:clamp(11.5px,3.5vw,16px);min-height:48px}
+ #home .base{border-top:1px solid var(--line);padding-top:14px;color:#c3c4cf}
+ #home:has(.metricPanel:not([hidden])) .base{display:none}
+ body:has(nav.open) .metricPanel{visibility:hidden}
+ body .metricPanel{bottom:max(10px,env(safe-area-inset-bottom));inset-inline:0;margin:auto;padding:12px 14px;max-width:490px;width:90%;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;letter-spacing:-.02em}
+ #home .metricPanel{position:static;width:100%;max-width:510px;z-index:auto;margin:0 auto}
+ body .metricPanel[hidden]{display:none}
+ .metricPanel p{grid-column:1/-1;color:#d4d4dc}
+ body .metricPanel button{margin:0;min-height:44px;padding:8px}
+ .steps{justify-content:stretch;gap:0}
+ .process-step{width:100%;min-height:58px;border-top-width:1px}
+ .process-step:after{content:"";width:8px;height:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg);margin:0 6px 0 auto}
+ .process-step.active:after{transform:rotate(45deg);color:#89a6ff}
+ #processDescription{min-height:0}
+ .grid{margin-bottom:36px}
+ .row button,.filters button,.preview,.close,.sectors a,footer a{min-height:44px;display:inline-flex;align-items:center}
+ .close{min-width:44px;justify-content:center;right:6px}
+ .filters{gap:7px 6px}
+ .filters button{padding:8px 12px}
+ .row{gap:10px}
+ .row button{flex-shrink:0}
+ .calc-option,.calc-extras label{gap:12px;padding:15px 10px}
+ .calculator-result .button{width:100%;font-size:14px;padding-inline:8px}
+ .brief fieldset span{min-height:46px;font-size:16px}
+ .brief fieldset label{max-width:100%}
+ .brief .button{min-height:50px}
+ .market .links{flex-wrap:wrap}
+ .market .lead h1{overflow-wrap:anywhere}
+ footer{height:auto;flex-wrap:wrap;gap:12px;padding-block:22px}
+}
+@media(max-width:360px){
+ header .logo{font-size:27px}
+ header .talk .arrow,#menuToggle:after{display:none}
+ #home{gap:15px}
+}
+@media(max-width:950px) and (max-height:500px){
+ body .metricPanel{max-height:48dvh;overflow:auto}
+ #home{min-height:580px}
+ #home .metricPanel{max-height:none}
+}
