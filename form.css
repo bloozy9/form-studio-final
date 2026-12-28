@@ -268,3 +268,5 @@ article[data-category]{position:relative}
 
 /* Sales edition */
 .sales-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);margin:3rem 0 1.5rem}.sales-grid article{background:var(--ink);padding:clamp(18px,3vw,40px);display:flex;flex-direction:column;gap:18px}.sales-grid h3{font-size:clamp(18px,2.1vw,32px);overflow-wrap:anywhere}.sales-grid strong{font-size:clamp(20px,2.5vw,36px);letter-spacing:-.06em}.sales-grid p,.sales-note{color:var(--grey);font-size:15px}.sales-grid a{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}.sales details p{max-width:65ch;padding:15px 0 25px}.sales>p{max-width:65ch;margin:1.5rem 0}.sales>.button{display:inline-flex;margin-top:1rem}@media(max-width:900px){.sales-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.sales-grid{grid-template-columns:1fr}}
+
+.maintenance-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.maintenance-grid strong{font-size:clamp(18px,2.1vw,30px)}@media(max-width:740px){.maintenance-grid{grid-template-columns:1fr}}
