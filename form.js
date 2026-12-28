@@ -10,9 +10,9 @@ let pageCount = 1;
 
 const basePrices = {
   landing: 5000,
-  business: 9000,
-  shop: 15000,
-  custom: 18000
+  business: 15000,
+  shop: 25000,
+  custom: 35000
 };
 
 const extraPrices = {
