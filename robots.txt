@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bloozy9.github.io/form-studio-final/sitemap.xml
