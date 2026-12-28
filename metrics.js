@@ -16,8 +16,28 @@
     ym(id, 'init', {url:location.origin + location.pathname, referrer:document.referrer.split(/[?#]/)[0],
       accurateTrackBounce:true, webvisor:false, clickmap:false, trackLinks:false});
     document.addEventListener('click', event => {
-      if (event.target.closest('a[href^="https://t.me/bloozy9"]')) ym(id,'reachGoal','telegram_open');
+      const el = event.target instanceof Element ? event.target : event.target.parentElement;
+      if (!el) return;
+      const goal = name => ym(id,'reachGoal',name);
+      if (el.closest('a[href^="https://t.me/bloozy9"]')) goal('telegram_open');
+      if (el.closest('[data-open-case], #works .cover, #caseVisit')) goal('case_open');
+      if (el.closest('a[href$="websites.html"], a[href$="digital-systems.html"]')) goal('portfolio_open');
+      if (el.closest('#packages a')) goal('package_interest');
+      if (el.closest('#maintenance a')) goal('maintenance_interest');
+      if (el.closest('#partners a')) goal('partner_interest');
+      if (el.closest('a[href="#request"]')) goal('request_interest');
+      if (el.closest('a[href="#calculator"]')) goal('calculator_open');
     }, true);
+    let calculatorUsed = false;
+    document.addEventListener('change', event => {
+      if (!calculatorUsed && event.target instanceof Element && event.target.closest('#calculator')) {
+        calculatorUsed = true;
+        ym(id,'reachGoal','calculator_use');
+      }
+    });
+    const allowed = ['direct_vk','direct_max','direct_whatsapp','partner','inbound','content'];
+    const source = new URLSearchParams(location.search).get('utm_source');
+    if (allowed.includes(source)) ym(id,'reachGoal','source_'+source);
   }
   const panel = document.createElement('aside');
   panel.setAttribute('aria-label','Яндекс Метрика');
