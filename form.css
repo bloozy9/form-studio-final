@@ -194,8 +194,3 @@ article[data-category]{position:relative}
 .brief button{margin:4px 16px 8px 0}
 .brief .summary{margin-bottom:20px;color:white}
 @media(max-width:500px){.brief .button{width:100%;margin-right:0}}
-
-.logo{display:inline-flex;align-items:flex-start;white-space:nowrap;letter-spacing:-.08em;text-transform:lowercase}
-.logo sup{letter-spacing:-.045em;margin:.19em 0 0 .28em;position:static;line-height:1}
-@media(min-width:951px) and (max-width:1130px){header nav{gap:2vw}}
-@media(max-width:415px){footer .logo{font-size:25px}footer .logo sup{font-size:10px}footer{gap:10px;flex-wrap:wrap}}
