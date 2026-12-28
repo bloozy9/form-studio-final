@@ -30,7 +30,15 @@
   document.body.append(settings,panel);
   const [yes,no] = panel.querySelectorAll('button');
   let editing = false;
-  settings.onclick = () => { editing = true; panel.hidden = false; yes.focus({preventScroll:true}); };
+  const phone = matchMedia('(max-width:740px), (min-width:741px) and (max-width:950px) and (max-height:500px)');
+  function placePanel() {
+    const home = document.getElementById('home');
+    const target = phone.matches && home && !editing ? home : document.body;
+    if (panel.parentNode !== target) target.append(panel);
+  }
+  phone.addEventListener('change',placePanel);
+  placePanel();
+  settings.onclick = () => { editing = true; placePanel(); panel.hidden = false; yes.focus({preventScroll:true}); };
   function decide(value) {
     try { localStorage.setItem(key,value); } catch {}
     panel.hidden = true;
