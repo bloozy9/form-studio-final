@@ -11,34 +11,34 @@ const asset = name => 'assets/' + name + '.webp';
 
 const projects = [
   {
-    name: 'Дом в соснах', place: 'Репино', year: 2025, area: 386, type: 'Частная резиденция',
+    title: ['Дом', 'в соснах'], place: 'Репино', year: 2025, area: 386, type: 'Частная резиденция',
     main: 'hero', second: 'pine-in',
     lead: 'Два горизонтальных объёма между стволами старых сосен. Верхний этаж выступает вперёд и укрывает террасу от дождя.',
     description: 'Вход со стороны улицы почти не виден за стеной из бетона. За поворотом открывается гостиная во всю ширину сада. Уровень каменного пола совпадает с настилом у воды, поэтому летом комната продолжается за пределами стеклянного фасада. Деревянные ламели на втором этаже закрывают спальни от низкого вечернего солнца.',
     caption: 'Гостиная. Тонкие стойки остекления совпадают с ритмом стволов за окном.'
   },
   {
-    name: 'Тихий этаж', place: 'Москва', year: 2024, area: 142, type: 'Интерьер квартиры',
+    title: ['Тихий', 'этаж'], place: 'Москва', year: 2024, area: 142, type: 'Интерьер квартиры',
     main: 'flat', second: 'interior-in',
     lead: 'Свет проходит через всю квартиру. Высокие проёмы соединяют гостиную, столовую и кабинет в одну анфиладу.',
     description: 'В центре плана мы сохранили несущую стену и подчеркнули глубину проёма плавным сводом. Кухня и шкафы убраны в объём из ореха. Высокие окна оставили открытыми, а в зоне отдыха выбрали низкую мебель. На стенах — известковая штукатурка, её оттенок меняется от холодного утром до медового к вечеру.',
     caption: 'Столовая. Округлый край стола повторяет линию проёма.'
   },
   {
-    name: 'Берег Ладоги', place: 'Карелия', year: 2025, area: 118, type: 'Загородный дом',
+    title: ['Берег', 'Ладоги'], place: 'Карелия', year: 2025, area: 118, type: 'Загородный дом',
     main: 'shore', second: 'lake-in',
     lead: 'Узкий дом стоит вдоль гранитной гряды. В торце под двускатной крышей — одно большое окно на Ладогу.',
     description: 'Пятно застройки определили по естественным уступам скалы. За тёмной деревянной обшивкой последовательно расположены прихожая, две небольшие спальни и общая комната с камином. Переход от невысокого коридора к открытому коньку крыши усиливает ощущение простора у воды.',
     caption: 'У окна проходит длинная скамья. С неё видны только сосны и линия горизонта.'
   },
   {
-    name: 'Галерея «Проём»', place: 'Санкт-Петербург', year: 2026, area: 640, type: 'Галерея скульптуры',
+    title: ['Галерея', '«Проём»'], place: 'Санкт-Петербург', year: 2026, area: 640, type: 'Галерея скульптуры',
     main: 'art', second: 'gallery-out',
     lead: 'Маршрут начинается с глубокой арки. Её пропорции повторяются в залах разной высоты, задавая шаг всей экспозиции.',
     description: 'Стены из светлого травертина поворачивают посетителя от оживлённой улицы к тихому внутреннему двору. В центральном зале свет падает через проём в кровле. В течение дня граница тени медленно проходит по бронзовой скульптуре. Небольшие боковые залы можно объединять для временных выставок.',
     caption: 'Фасад галереи. Бронзовая дверь утоплена в толщу каменной стены.'
   }
-];
+].map(p => ({...p, name: p.title.join(' ')}));
 
 const header = $('#header');
 const updateHeader = () => header.classList.toggle('compact', scrollY > 50);
@@ -66,6 +66,7 @@ document.addEventListener('click', event => {
 // Native dialogs keep focus within an open menu or project.
 const menu = $('#menu');
 const viewer = $('#case');
+const album = $('#album');
 const burger = $('.burger');
 let viewed = 0;
 
@@ -73,24 +74,22 @@ function showDialog(dialog) {
   dialog.showModal();
   dialog.scrollTop = 0;
   if (animate()) {
-    gsap.fromTo(dialog, {clipPath:'inset(100% 0 0)'}, {clipPath:'inset(0% 0 0)', duration:.62, ease:'power4.inOut', clearProps:'clipPath'});
+    gsap.fromTo(dialog, {clipPath:'inset(100% 0 0)'}, {clipPath:'inset(0% 0 0)', duration:.48, ease:'power3.inOut', clearProps:'clipPath'});
     if (dialog === menu) gsap.fromTo($$('nav a',menu), {y:36,opacity:0}, {y:0, opacity:1, duration:.6, ease:'power3.out', stagger:.045, delay:.24, clearProps:'transform,opacity'});
   }
 }
 
 function hideDialog(dialog, after) {
-  if (dialog.dataset.closing) return;
-  dialog.dataset.closing = 'true';
-  const finish = () => {
-    dialog.close();
-    delete dialog.dataset.closing;
-    if (dialog === menu) burger.setAttribute('aria-expanded','false');
-    after?.();
-  };
-  if (!animate()) return finish();
-  gsap.to(dialog,{clipPath:'inset(0 0 100%)', duration:.44, ease:'power3.inOut', overwrite:true, clearProps:'clipPath', onComplete:finish});
+  if (!dialog.open) return;
+  if (engine) {
+    gsap.killTweensOf(dialog);
+    dialog.style.removeProperty('clip-path');
+  }
+  dialog.close();
+  if (dialog === menu) burger.setAttribute('aria-expanded','false');
+  after?.();
 }
-for (const d of [menu, viewer]) {
+for (const d of [menu, viewer, album]) {
   $('.close',d).addEventListener('click', () => hideDialog(d));
   d.addEventListener('cancel',e => { e.preventDefault(); hideDialog(d); });
 }
@@ -103,11 +102,13 @@ function openProject(id) {
   viewed = id;
   const p = projects[id];
   const next = projects[(id+1) % projects.length];
+  $('.next-case img').src = asset(next.main);
   const cover = $('.case-main');
   cover.src = asset(p.main);
   cover.alt = p.name + ', ' + p.place;
   $('.case-second').src = asset(p.second);
   $('.case-second').alt = p.caption;
+  $('.case-label p').textContent = p.place + '  /  ' + p.year;
   $('#caseTitle').textContent = p.name;
   $('.case-copy .lead').textContent = p.lead;
   $('.description').textContent = p.description;
@@ -133,6 +134,12 @@ $('.next-case').onclick = () => openProject((viewed+1)%projects.length);
 $$('.project').forEach(button => {
   button.onclick = () => openProject(Number(button.dataset.project));
   const frame = $('.frame',button);
+  const detail = new Image();
+  detail.alt='';
+  detail.loading='lazy';
+  detail.className='alternate';
+  detail.src=asset(projects[Number(button.dataset.project)].second);
+  frame.insertBefore(detail,$('.view',frame));
   frame.addEventListener('pointermove',ev => {
     if (reduce.matches || ev.pointerType !== 'mouse') return;
     const r = frame.getBoundingClientRect();
@@ -144,7 +151,7 @@ $$('.project').forEach(button => {
 // The cover does not auto-advance. The photograph, counter and project link stay in sync.
 const hero = $('.hero');
 const slides = $$('.slide');
-let current = 0, swipe;
+let current = 0;
 const previews=slides.map((slide,i)=>{
  const b=document.createElement('button');
  b.setAttribute('aria-label','Показать проект «'+projects[i].name+'»');
@@ -172,8 +179,11 @@ function changeSlide(dir) {
       gsap.set($('img',s),{clearProps:'transform'});
     }
   });
-  $('#heroProject span').textContent = p.name;
-  $('#heroProject small').textContent = p.place+', '+p.year;
+  $('.edition .eyebrow').textContent = p.type;
+  $('h1 b').textContent = p.title[0];
+  $('h1 em').textContent = p.title[1];
+  const specs = [p.place,p.area+' м²',p.year];
+  $$('.spec span').forEach((el,i) => el.textContent = specs[i]);
   $('#index').textContent = String(current+1).padStart(2,'0');
   $('.sequence').style.setProperty('--offset',current*100+'%');
   if (!animate()) return;
@@ -184,7 +194,8 @@ function changeSlide(dir) {
     onComplete:() => { last.style.removeProperty('visibility'); }
   });
   gsap.fromTo($('img',slide),{scale:1.13},{scale:1,duration:1.62,ease:'power3.out'});
-  gsap.fromTo('#heroProject',{opacity:0,y:8},{opacity:1,y:0,duration:.55,ease:'power2.out',overwrite:true});
+  gsap.fromTo('h1 b',{yPercent:103},{yPercent:0,duration:.82,stagger:.07,ease:'power4.out',overwrite:true});
+  gsap.fromTo('.edition p',{opacity:0,y:8},{opacity:1,y:0,duration:.65,ease:'power2.out',overwrite:true});
 }
 $$('[data-dir]').forEach(btn => btn.onclick = () => changeSlide(Number(btn.dataset.dir)));
 $('#heroProject').onclick = () => openProject(current);
@@ -194,13 +205,65 @@ hero.addEventListener('keydown', ev => {
     changeSlide(ev.key==='ArrowRight'?1:-1);
   }
 });
-hero.addEventListener('touchstart', e => { swipe = e.touches.length===1 ? e.touches[0] : null; }, {passive:true});
-hero.addEventListener('touchend', e => {
-  if (!swipe) return;
-  const dx = swipe.clientX - e.changedTouches[0].clientX;
-  if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(swipe.clientY-e.changedTouches[0].clientY)*1.5) changeSlide(dx>0?1:-1);
-  swipe = null;
-},{passive:true});
+function enableSwipe(target,step) {
+  let start;
+  target.addEventListener('touchstart', e => {
+    start = e.touches.length===1 ? e.touches[0] : null;
+  },{passive:true});
+  target.addEventListener('touchcancel', () => {start=null;});
+  target.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx=start.clientX-e.changedTouches[0].clientX;
+    const dy=start.clientY-e.changedTouches[0].clientY;
+    if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) step(dx>0?1:-1);
+    start=null;
+  },{passive:true});
+}
+enableSwipe(hero,changeSlide);
+
+// Each project uses its cover, the alternate portfolio view and the detail.
+let pictures=[], photoIndex=0;
+function selectPhoto(index) {
+  photoIndex=(index+pictures.length)%pictures.length;
+  const image=$('.album-stage img');
+  const photo=pictures[photoIndex];
+  image.src=photo.src;
+  image.alt=photo.alt;
+  $$('.album-strip button').forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(i===photoIndex));
+  });
+  $('.album-bar p').textContent='0'+(photoIndex+1)+' / 0'+pictures.length;
+  if (animate()) gsap.fromTo(image,{scale:1.04,opacity:.35},{scale:1,opacity:1,duration:.6,ease:'power3.out',overwrite:true});
+}
+function openAlbum(index) {
+  const p=projects[viewed];
+  pictures=[$('img',slides[viewed]),$$('.project img:first-child')[viewed],$('.case-second')];
+  $('#albumTitle').textContent=p.name;
+  $('.album-strip').replaceChildren(...pictures.map((photo,i)=>{
+    const choice=document.createElement('button');
+    choice.setAttribute('aria-label','Фото '+(i+1)+'. '+photo.alt);
+    const img=new Image();
+    img.src=photo.src;
+    img.alt='';
+    choice.append(img);
+    choice.onclick=()=>selectPhoto(i);
+    return choice;
+  }));
+  showDialog(album);
+  selectPhoto(index);
+}
+$('.open-photos').onclick=()=>openAlbum(0);
+$('.detail-photo').onclick=()=>openAlbum(2);
+const stepPhoto=dir=>selectPhoto(photoIndex+dir);
+$('.album-steps .prev').onclick=()=>stepPhoto(-1);
+$('.album-steps .next').onclick=()=>stepPhoto(1);
+album.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    stepPhoto(e.key==='ArrowRight'?1:-1);
+  }
+});
+enableSwipe($('.album-stage'),stepPhoto);
 
 // Keep exactly one topic visible, also in browsers without details[name].
 const topics = $$('.expert-list details');
@@ -298,8 +361,8 @@ function setupMotion() {
         scrollTrigger:{trigger:el,start:'top 95%',once:true}});
     });
     $$('.frame').forEach((frame,i)=>{
-      const img=$('img',frame);
-      gsap.fromTo(img,{yPercent:-5.5},{yPercent:5.5,ease:'none',scrollTrigger:{trigger:frame,start:'top bottom',end:'bottom top',scrub:.55}});
+      const images=$$('img',frame);
+      gsap.fromTo(images,{yPercent:-5.5},{yPercent:5.5,ease:'none',scrollTrigger:{trigger:frame,start:'top bottom',end:'bottom top',scrub:.55}});
       gsap.fromTo(frame,{clipPath:i%2?'inset(0 100% 0 0)':'inset(0 0 100% 0)'},{
         clipPath:'inset(0 0% 0% 0)',duration:1.12,ease:'power3.inOut',clearProps:'clipPath',
         scrollTrigger:{trigger:frame,start:'top 97%',once:true}});
@@ -318,12 +381,7 @@ function startCover() {
   document.body.classList.add('is-loading');
   let intro;
   const timeout=setTimeout(()=>{intro?.progress(1);end();},2600);
-  const titleLines=$$('h1>span').map(line=>{
-    const b=document.createElement('b');
-    b.append(...line.childNodes);
-    line.append(b);
-    return b;
-  });
+  const titleLines=$$('h1 b');
   gsap.from('.load-word span',{yPercent:100,stagger:.09,duration:.6,ease:'power4.out'});
   gsap.from('.load-mark',{clipPath:'inset(100% 0 0)',duration:.7,ease:'power3.inOut'});
   let progress=0;
@@ -338,7 +396,7 @@ function startCover() {
     gsap.to(meter,{value:progress,duration:.48,onUpdate:paint,overwrite:true});
   }));
   const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  Promise.race([Promise.all([...pending,delay(460)]),delay(1150)]).then(()=>{
+  Promise.race([Promise.all([...pending,delay(340)]),delay(950)]).then(()=>{
     gsap.killTweensOf(meter);
     if (!animate() || loader.hidden) return end();
     intro=gsap.timeline({defaults:{ease:'power3.out'}})
@@ -347,11 +405,12 @@ function startCover() {
       .to(loader,{clipPath:'inset(0 0 100% 0)',duration:.68,ease:'power4.inOut',onComplete:end},.24)
       .from('.slide.active img',{scale:1.09,duration:1.55},.24)
       .from(titleLines,{yPercent:123,rotate:2,stagger:.075,duration:.87,ease:'power4.out'},.36)
-      .from(['#header','.hero-text p','.hero-tools'],{opacity:0,y:12,duration:.6,stagger:.06,clearProps:'transform,opacity'},.31)
+      .from(['#header','.hero-text p','#heroProject','.hero-tools'],{opacity:0,y:12,duration:.6,stagger:.06,clearProps:'transform,opacity'},.31)
       .eventCallback('onComplete',()=>clearTimeout(timeout));
   });
 }
 startCover();
+if(engine) $('#model').classList.add('scroll-story');
 setupMotion();
 
 
@@ -688,7 +747,7 @@ function initModel(T) {
   explode.onclick=()=>stage(3,!expanded);
   if (engine) {
     gsap.matchMedia().add('(prefers-reduced-motion:no-preference) and (min-height:641px)',()=>{
-      section.classList.add('scroll-story');
+
       const scrub={value:0};
       function follow() {
         if(manual!==null) return;
@@ -708,7 +767,7 @@ function initModel(T) {
         }
       }});
       return ()=>{
-        section.classList.remove('scroll-story');
+
         gsap.killTweensOf(state);
         state.progress=3;
         state.spread=0;
@@ -744,7 +803,26 @@ function initModel(T) {
   });
   canvas.addEventListener('lostpointercapture',()=>{drag=null;});
 }
-initModel(window.THREE);
+// Let the first photograph and type finish before requesting the model library.
+function loadModel() {
+  const script=document.createElement('script');
+  script.src='vendor/three.min.js';
+  script.onload=()=>initModel(window.THREE);
+  script.onerror=()=>{
+    $('#model').hidden=true;
+    $$('a[href="#model"]').forEach(link=>link.hidden=true);
+    if(engine) ScrollTrigger.refresh();
+  };
+  document.head.append(script);
+}
+if ('IntersectionObserver' in window) {
+  const nearModel=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting) return;
+    nearModel.disconnect();
+    loadModel();
+  },{rootMargin:'1800px'});
+  nearModel.observe($('#model'));
+} else loadModel();
 
 
 // Compare the hand-drawn elevation and its reference at the same scale.

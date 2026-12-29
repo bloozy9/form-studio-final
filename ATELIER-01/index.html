@@ -10,12 +10,11 @@
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cormorant-cyrillic-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cormorant-cyrillic-italic.woff2">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script>if (!location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("booting");</script>
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
-  <script defer src="vendor/three.min.js"></script>
-  <script defer src="script.js?v=8"></script>
+  <script defer src="script.js?v=9"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -23,6 +22,9 @@
       <path d="M1 40 22 2h7L8 40H1Zm13 0L32 8l18 32h-7L32 20 21 40h-7Zm11 0 7-13 7 13h-5l-2-4-2 4Z" fill="currentColor"/>
     </symbol>
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="1.45"/></symbol>
+    <symbol id="arrow" viewBox="0 0 28 24"><path d="M1 12h25M17 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.35"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
   </svg>
   <a href="#main" class="skip">К содержанию</a>
@@ -41,7 +43,7 @@
         <a href="#projects">Проекты</a><a href="#expertise">Направления</a><a href="#model">3D-макет</a><a href="#studio">О бюро</a>
       </nav>
       <div class="head-end">
-        <a class="inquiry" href="#contact">Обсудить проект</a>
+        <a class="inquiry" href="#contact">Обсудить проект<svg aria-hidden="true"><use href="#diagonal"/></svg></a>
         <button class="burger" aria-controls="menu" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><i></i><i></i></button>
       </div>
     </div>
@@ -74,20 +76,23 @@
         <div class="slide" aria-hidden="true"><img src="assets/art.webp" alt="Выставочный зал со скульптурой и верхним светом" loading="lazy"></div>
       </div>
       <div class="wrap hero-text">
-        <p class="micro eyebrow">Architecture &amp; Interiors</p>
-        <h1 id="main-title"><span>Пространства,</span> <span>в которых хочется</span> <span><em>остаться</em></span></h1>
+        <div class="edition" aria-live="polite" aria-atomic="true">
+          <p class="micro eyebrow">Частная резиденция</p>
+          <h1 id="main-title"><span><b>Дом</b></span> <span><b><em>в соснах</em></b></span></h1>
+          <p class="spec"><span>Репино</span><span>386 м²</span><span>2025</span></p>
+        </div>
+        <button id="heroProject" aria-haspopup="dialog">Смотреть проект<svg aria-hidden="true"><use href="#diagonal"/></svg></button>
       </div>
       <div class="wrap hero-tools">
-        <a class="scroll-link" href="#philosophy" aria-label="Прокрутить к разделу «Подход»">
-          <span class="scroll-sign" aria-hidden="true"><i></i></span>
-          <span class="micro">Листайте вниз</span>
-        </a>
-        <div class="previews" role="group" aria-label="Выбор проекта"></div><div class="sequence" aria-hidden="true"><span id="index">01</span><i></i><span>04</span></div>
         <div class="hero-select">
-          <div aria-live="polite" aria-atomic="true"><button id="heroProject" aria-haspopup="dialog"><span>Дом в соснах</span><small>Репино, 2025</small></button></div>
-          <button class="circle prev" data-dir="-1" aria-label="Предыдущий проект"><svg><use href="#chevron"/></svg></button>
-          <button class="circle" data-dir="1" aria-label="Следующий проект"><svg><use href="#chevron"/></svg></button>
+          <button class="circle prev" data-dir="-1" aria-label="Предыдущий проект"><svg><use href="#arrow"/></svg></button>
+          <button class="circle" data-dir="1" aria-label="Следующий проект"><svg><use href="#arrow"/></svg></button>
+          <div class="sequence" aria-hidden="true"><span id="index">01</span><i></i><span>04</span></div>
         </div>
+        <a class="scroll-link" href="#philosophy" aria-label="Прокрутить к разделу «Подход»">
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <div class="previews" role="group" aria-label="Выбор проекта"></div>
       </div>
     </section>
 
@@ -268,17 +273,30 @@
   <dialog id="case" aria-labelledby="caseTitle">
     <button class="circle close" aria-label="Закрыть проект" autofocus><svg><use href="#cross"/></svg></button>
     <article>
-      <div class="case-hero"><img class="case-main" alt=""><h2 class="heading" id="caseTitle"></h2></div>
+      <div class="case-hero"><img class="case-main" alt=""><div class="case-label"><p class="micro eyebrow"></p><h2 class="heading" id="caseTitle"></h2></div>
+        <button class="open-photos" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg>Все фото</button></div>
       <div class="wrap case-copy">
         <dl></dl>
         <div><p class="lead"></p><p class="description"></p></div>
       </div>
-      <figure class="wrap"><img class="case-second" alt=""><figcaption></figcaption></figure>
+      <figure class="wrap"><button class="detail-photo" aria-label="Развернуть фотографию" aria-haspopup="dialog"><img class="case-second" alt=""><svg aria-hidden="true"><use href="#expand"/></svg></button><figcaption></figcaption></figure>
       <div class="wrap case-end">
         <a href="#contact" class="text-link">Обсудить похожий проект</a>
-        <button class="next-case">Следующий проект <em></em></button>
+        <button class="next-case"><img alt=""><span>Следующий проект <em></em></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
       </div>
     </article>
+  </dialog>
+  <dialog id="album" aria-labelledby="albumTitle">
+    <div class="album-head"><h2 id="albumTitle"></h2><button class="close" aria-label="Закрыть фотографии" autofocus><svg><use href="#cross"/></svg></button></div>
+    <div class="album-stage"><img alt="" draggable="false"></div>
+    <div class="album-bar">
+      <div class="album-steps">
+        <button class="circle prev" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button>
+        <button class="circle next" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="album-strip" role="group" aria-label="Выбор фотографии"></div>
+      <p class="micro" aria-live="polite"></p>
+    </div>
   </dialog>
 </body>
 </html>
