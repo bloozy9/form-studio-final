@@ -5,30 +5,10 @@ const pageCountElement = document.getElementById("pagesCount");
 const pagesMinus = document.getElementById("pagesMinus");
 const pagesPlus = document.getElementById("pagesPlus");
 
-let pageCount = 1;
-
-
-const basePrices = {
-  landing: 5000,
-  business: 15000,
-  shop: 25000,
-  custom: 35000
-};
-
-const extraPrices = {
-  animation: 700,
-  form: 500,
-  catalog: 1500,
-  booking: 1500
-};
-
-const typeNames = {
-  landing: "Лендинг",
-  business: "Сайт компании",
-  shop: "Интернет-магазин",
-  custom: "Индивидуальный проект"
-};
-
+let pageCount=1;
+const basePrices={"visit": 5000, "landing": 9000, "business": 17000, "shop": 25000, "custom": 30000, "bot": 4000, "booking": 7000, "catalog": 9000, "admin": 12000, "auto": 4000, "report": 6000, "crm": 7000, "chain": 12000};
+const typeNames={"visit": "Сайт-визитка", "landing": "Лендинг", "business": "Сайт компании", "shop": "Интернет-магазин", "custom": "Сайт с 3D", "bot": "Бот для заявок", "booking": "Бот для записи", "catalog": "Бот с каталогом", "admin": "Бот с админ-панелью", "auto": "Передача заявок", "report": "Автоотчёт", "crm": "Подключение CRM", "chain": "Цепочка действий"};
+const extraPrices={animation:2000,catalog:5000,booking:2500};
 function getSelectedType() {
   return document.querySelector(
     'input[name="siteType"]:checked'
@@ -85,7 +65,7 @@ function updatePages(value) {
   pageCount = Math.max(1, Math.min(20, value));
 
   if (pageCountElement) {
-    pageCountElement.textContent = pageCount;
+    pageCountElement.textContent = pageCount-1;
   }
 
   if (pagesMinus) pagesMinus.disabled = pageCount <= 1;
@@ -121,7 +101,7 @@ let attachQuote=false;
 function briefQuote(){
  if(!attachQuote||document.getElementById('requestType').value!==typeNames[getSelectedType()])return [];
  const options=getSelectedExtras().map(input=>input.parentElement.querySelector('span').textContent);
- return ['Страниц — '+pageCount,...(options.length?['Дополнительно — '+options.join(', ')]:[]),'Оценка — от '+priceElement.textContent.replace(/^от /,'')];
+ return [...(pageCount>1?['Доп. страниц — '+(pageCount-1)]:[]),...(options.length?['Дополнительно — '+options.join(', ')]:[]),'Оценка — от '+priceElement.textContent.replace(/^от /,'')];
 }
 function syncType(){
  const select=document.getElementById('requestType');
@@ -136,6 +116,23 @@ document.querySelectorAll('[name="siteType"]').forEach(input=>input.addEventList
 updatePages(1);
 
 
+if(priceElement){
+ const radios=[...document.querySelectorAll('[name="siteType"]')];
+ const tabs=[...document.querySelectorAll('[data-group]')];
+ function choose(radio){
+   const group=radio.closest('label').dataset.category;
+   tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.group===group)));
+   radios.forEach(r=>r.closest('label').hidden=r.closest('label').dataset.category!==group);
+   document.getElementById('webExtras').hidden=group!=='web';
+   document.querySelectorAll('.calc-extras input').forEach(el=>el.checked=false);
+   radio.checked=true;updatePages(1);syncType();
+   history.replaceState(null,'','?service='+radio.value+location.hash);
+ }
+ tabs.forEach(t=>t.onclick=()=>choose(radios.find(r=>r.closest('label').dataset.category===t.dataset.group)));
+ const param=new URLSearchParams(location.search).get('service');
+ choose(radios.find(r=>r.value===param)||radios[0]);
+ radios.forEach(r=>r.addEventListener('change',()=>history.replaceState(null,'','?service='+r.value+location.hash)));
+}
 // 6. TELEGRAM ESTIMATE
 
 const estimateButton = document.getElementById("useEstimate");
@@ -148,10 +145,10 @@ estimateButton?.addEventListener("click", () => {
   const price = calculatePrice();
 
   const message = [
-    "Здравствуйте! Хочу обсудить создание сайта.",
+    "Здравствуйте! Хочу обсудить проект.",
     "",
     `Тип проекта: ${typeNames[getSelectedType()]}`,
-    `Количество страниц: ${pageCount}`,
+    ...(pageCount>1?[`Доп. страниц: ${pageCount-1}`]:[]),
     `Дополнительные функции: ${
       extras.length ? extras.join(", ") : "Не выбраны"
     }`,
@@ -211,11 +208,11 @@ const processSteps = document.querySelectorAll(".process-step");
 const processDescription = document.getElementById("processDescription");
 
 const processTexts = [
-  "Вы рассказываете о своей идее, а мы уточняем цели и задачи будущего сайта.",
+  "Вы рассказываете о своей идее, а мы уточняем цели и задачи проекта.",
   "Обсуждаем стиль, структуру, необходимые функции и согласуем основные детали.",
   "Разрабатываем визуальную концепцию и продумываем удобство взаимодействия.",
-  "Собираем страницы, добавляем функции и адаптируем сайт под разные устройства.",
-  "Проверяем результат, исправляем недочёты и передаём готовый сайт."
+  "Настраиваем функции и проверяем, как всё работает на разных устройствах.",
+  "Проверяем результат, исправляем недочёты и передаём готовый проект."
 ];
 
 function activateProcessStep(index) {

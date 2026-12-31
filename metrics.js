@@ -26,7 +26,7 @@
       if (el.closest('#maintenance a')) goal('maintenance_interest');
       if (el.closest('#partners a')) goal('partner_interest');
       if (el.closest('a[href="#request"]')) goal('request_interest');
-      if (el.closest('a[href="#calculator"]')) goal('calculator_open');
+      if (el.closest('a[href="#calculator"], a[href^="prices.html"]')) goal('calculator_open');
     }, true);
     let calculatorUsed = false;
     document.addEventListener('change', event => {
