@@ -6,8 +6,8 @@ const pagesMinus = document.getElementById("pagesMinus");
 const pagesPlus = document.getElementById("pagesPlus");
 
 let pageCount=1;
-const basePrices={"visit": 5000, "landing": 9000, "business": 17000, "shop": 25000, "custom": 30000, "bot": 4000, "booking": 7000, "catalog": 9000, "admin": 12000, "auto": 4000, "report": 6000, "crm": 7000, "chain": 12000};
-const typeNames={"visit": "Сайт-визитка", "landing": "Лендинг", "business": "Сайт компании", "shop": "Интернет-магазин", "custom": "Сайт с 3D", "bot": "Бот для заявок", "booking": "Бот для записи", "catalog": "Бот с каталогом", "admin": "Бот с админ-панелью", "auto": "Передача заявок", "report": "Автоотчёт", "crm": "Подключение CRM", "chain": "Цепочка действий"};
+const basePrices={"visit":5000,"landing":9000,"business":17000,"shop":25000,"custom":30000,"bot":4000,"booking":7000,"catalog":9000,"admin":12000,"auto":4000,"report":7000,"crm":10000,"chain":18000,"sheets":5000,"schedule":12000,"complex":30000};
+const typeNames={"visit":"Сайт-визитка","landing":"Лендинг","business":"Сайт компании","shop":"Интернет-магазин","custom":"Сайт с 3D","bot":"Бот для заявок","booking":"Бот для записи","catalog":"Бот с каталогом","admin":"Бот с админ-панелью","auto":"Передача заявок","report":"Автоматические отчёты","crm":"Подключение CRM","chain":"Автоматизация бизнес-процессов","sheets":"Интеграция с таблицами","schedule":"Автоматизация записи","complex":"Комплексная автоматизация"};
 const extraPrices={animation:2000,catalog:5000,booking:2500};
 function getSelectedType() {
   return document.querySelector(
