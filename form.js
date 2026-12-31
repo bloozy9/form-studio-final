@@ -41,6 +41,13 @@ function getSelectedExtras() {
 
 function calculatePrice() {
   const type = getSelectedType();
+  const catalog = document.querySelector('.calc-extras input[value="catalog"]');
+  if(catalog){
+    const bundled=type==='shop';
+    catalog.disabled=bundled;
+    if(bundled)catalog.checked=false;
+    catalog.parentElement.querySelector('.rate').textContent=bundled?'Входит в цену':'+ '+rubles(extraPrices.catalog);
+  }
   let total = basePrices[type] ?? basePrices.landing;
 
   total += Math.max(0, pageCount - 1) * 2000;
@@ -59,6 +66,18 @@ function calculatePrice() {
     option.classList.toggle("selected", Boolean(input?.checked));
   });
 
+  const box=document.getElementById('breakdown');
+  if(box){
+    const rows=[[typeNames[type],basePrices[type]]];
+    if(pageCount>1)rows.push(['Доп. страницы × '+(pageCount-1),2000*(pageCount-1)]);
+    for(const input of getSelectedExtras())rows.push([input.parentElement.querySelector('span').textContent,extraPrices[input.value]]);
+    const deposit=Math.round(total*.3);
+    rows.push(['При старте · 30%',deposit],['После сдачи · 70%',total-deposit]);
+    box.replaceChildren(...rows.map(([label,value])=>{
+      const row=document.createElement('div'),amount=document.createElement('b');
+      amount.textContent=rubles(value);row.append(label,amount);return row
+    }));
+  }
   return total;
 }
 
@@ -91,6 +110,29 @@ pagesPlus?.addEventListener("click", () => {
   updatePages(pageCount + 1);
 });
 
+function rubles(n){return n.toLocaleString('ru-RU')+' ₽'}
+document.querySelectorAll('.calc-option input,.calc-extras input').forEach(input=>{
+ const label=document.createElement('span');
+ label.className='rate';
+ label.textContent=input.type==='radio'?rubles(basePrices[input.value]):'+ '+rubles(extraPrices[input.value]);
+ input.parentElement.append(label);
+});
+let attachQuote=false;
+function briefQuote(){
+ if(!attachQuote||document.getElementById('requestType').value!==typeNames[getSelectedType()])return [];
+ const options=getSelectedExtras().map(input=>input.parentElement.querySelector('span').textContent);
+ return ['Страниц — '+pageCount,...(options.length?['Дополнительно — '+options.join(', ')]:[]),'Оценка — от '+priceElement.textContent.replace(/^от /,'')];
+}
+function syncType(){
+ const select=document.getElementById('requestType');
+ if(select){select.value=typeNames[getSelectedType()];select.dispatchEvent(new Event('change'))}
+}
+document.getElementById('briefLink')?.addEventListener('click',()=>{attachQuote=true;syncType()});
+document.querySelectorAll('[data-plan]').forEach(link=>link.onclick=()=>{
+ const input=document.querySelector('input[name="siteType"][value="'+link.dataset.plan+'"]');
+ input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));
+});
+document.querySelectorAll('[name="siteType"]').forEach(input=>input.addEventListener('change',syncType));
 updatePages(1);
 
 
@@ -100,7 +142,7 @@ const estimateButton = document.getElementById("useEstimate");
 
 estimateButton?.addEventListener("click", () => {
   const extras = getSelectedExtras().map(input => {
-    return input.parentElement.textContent.trim();
+    return input.parentElement.querySelector('span').textContent.trim();
   });
 
   const price = calculatePrice();
@@ -145,6 +187,7 @@ requestForm?.addEventListener("submit", event => {
     `Имя: ${name}`,
     `Тип проекта: ${type}`,
     ...briefAnswers(),
+    ...briefQuote(),
     `Описание: ${details || "Пока нет подробностей."}`
   ].join("\n");
 
@@ -208,7 +251,7 @@ const cases = {
     category: "COFFEE SHOP / WEB DESIGN",
     title: "Sorrel.",
     description:
-      "Концептуальный сайт кофейни с акцентом на атмосферу, визуальную подачу и удобное знакомство с заведением.",
+      "Гость выбирает напиток в меню, добавляет его в демо-корзину и смотрит, как добраться до кофейни.",
     details: [
       ["Направление", "Кофейня и гастрономия"],
       ["Стиль", "Тёплый, современный"],
@@ -337,8 +380,7 @@ if(!motion.matches&&'IntersectionObserver' in window){
 }
 const canvas=$('canvas');
 if(canvas){
- const clock=()=>$('time').textContent=new Date().toLocaleTimeString('ru-RU');
- clock();setInterval(clock,1000);
+
  canvas.style.animation='none';
  try{sculpture(canvas)}catch(error){
   console.warn('Static sculpture',error);
@@ -543,9 +585,7 @@ document.querySelectorAll('article .cover').forEach(cover=>{
   },manual?0:450);
  }
  button.onclick=()=>preview?.cover===cover?stopPreview():start(true);
- cover.onpointerenter=e=>{
-  if(e.pointerType==='mouse'&&!motion.matches&&!navigator.connection?.saveData&&preview?.cover!==cover)start(false);
- };
+
  cover.parentElement.onpointerleave=()=>{if(preview?.cover===cover&&!preview.manual)stopPreview()};
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stopPreview()});
@@ -591,12 +631,14 @@ if(requestForm){
   page=n;
   stages.forEach((stage,i)=>stage.forEach(el=>el.hidden=i!==n));
   status.textContent=['01 / Задача','02 / Бюджет и сроки','03 / Проверьте бриф'][n];
-  summary.textContent=[type.value,...briefAnswers()].join(' · ');
+  summary.textContent=[type.value,...briefAnswers(),...briefQuote()].join(' · ');
   back.hidden=n===0;next.hidden=n===2;
   submit.hidden=formMessage.hidden=summary.hidden=n!==2;
   nameField.querySelector('input').disabled=n!==2;
-  if(f.getBoundingClientRect().top<70)f.scrollIntoView({block:'start'});
+  if(f.getBoundingClientRect().top<70&&n!==0)f.scrollIntoView({block:'start'});
  }
+ f.addEventListener('change',()=>{if(page===2)summary.textContent=[type.value,...briefAnswers(),...briefQuote()].join(' · ')});
+ type.addEventListener('change',e=>{if(e.isTrusted)attachQuote=false;if(page!==0)step(0)});
  next.onclick=()=>{if(type.reportValidity())step(page+1)};
  back.onclick=()=>step(page-1);
  f.addEventListener('submit',e=>{if(page!==2){e.preventDefault();e.stopImmediatePropagation();next.click()}},true);
