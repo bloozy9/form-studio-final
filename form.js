@@ -6,8 +6,8 @@ const pagesMinus = document.getElementById("pagesMinus");
 const pagesPlus = document.getElementById("pagesPlus");
 
 let pageCount=1;
-const basePrices={"visit":5000,"landing":9000,"business":17000,"shop":25000,"custom":30000,"bot":4000,"booking":7000,"catalog":9000,"admin":12000,"auto":4000,"report":7000,"crm":10000,"chain":18000,"sheets":5000,"schedule":12000,"complex":30000};
-const typeNames={"visit":"Сайт-визитка","landing":"Лендинг","business":"Сайт компании","shop":"Интернет-магазин","custom":"Сайт с 3D","bot":"Бот для заявок","booking":"Бот для записи","catalog":"Бот с каталогом","admin":"Бот с админ-панелью","auto":"Передача заявок","report":"Автоматические отчёты","crm":"Подключение CRM","chain":"Автоматизация бизнес-процессов","sheets":"Интеграция с таблицами","schedule":"Автоматизация записи","complex":"Комплексная автоматизация"};
+const basePrices={page:7000,calc:8000,form:5000,gift:12000,notice:7000,"visit":5000,"landing":9000,"business":17000,"shop":25000,"custom":30000,"bot":4000,"booking":7000,"catalog":9000,"admin":12000,"auto":4000,"report":7000,"crm":10000,"chain":18000,"sheets":5000,"schedule":12000,"complex":30000};
+const typeNames={page:"Новая страница услуги",calc:"Калькулятор стоимости",form:"Форма заявки",gift:"Электронные сертификаты",notice:"Подтверждения и памятки","visit":"Сайт-визитка","landing":"Лендинг","business":"Сайт компании","shop":"Интернет-магазин","custom":"Сайт с 3D","bot":"Бот для заявок","booking":"Бот для записи","catalog":"Бот с каталогом","admin":"Бот с админ-панелью","auto":"Передача заявок","report":"Автоматические отчёты","crm":"Подключение CRM","chain":"Автоматизация бизнес-процессов","sheets":"Интеграция с таблицами","schedule":"Автоматизация записи","complex":"Комплексная автоматизация"};
 const extraPrices={animation:2000,catalog:5000,booking:2500};
 function getSelectedType() {
   return document.querySelector(
@@ -130,7 +130,7 @@ if(priceElement){
  }
  tabs.forEach(t=>t.onclick=()=>choose(radios.find(r=>r.closest('label').dataset.category===t.dataset.group)));
  const param=new URLSearchParams(location.search).get('service');
- choose(radios.find(r=>r.value===param)||radios[0]);
+ choose(radios.find(r=>r.value===param)||radios.find(r=>r.value==="notice"));
  radios.forEach(r=>r.addEventListener('change',()=>history.replaceState(null,'','?service='+r.value+location.hash)));
 }
 // 6. TELEGRAM ESTIMATE
@@ -327,7 +327,7 @@ document.querySelectorAll('[data-open-case]').forEach(btn=>btn.onclick=()=>{
  $('#caseTitle').textContent=c.title;
  $('#caseCategory').textContent=c.category;
  $('#caseDescription').textContent=c.description;
- $('#caseVisit').href=c.url;
+ $('#caseVisit').href=new URL(c.url,"https://bloozy9.github.io/form-studio-final/").href;
  let discuss=$('#caseDiscuss');
  if(!discuss){
   discuss=document.createElement('a');
@@ -345,8 +345,8 @@ document.querySelectorAll('[data-open-case]').forEach(btn=>btn.onclick=()=>{
  }));
  modal.showModal();
 });
-$('.close').onclick=()=>modal.close();
-modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()};
+if(modal) $('.close').onclick=()=>modal.close();
+if(modal) modal.onclick=e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()};
 const filters=[...document.querySelectorAll('[data-filter]')];
 if(filters.length){
  function applyFilter(){
@@ -392,6 +392,9 @@ if(canvas){
 function sculpture(el){
  const gl=el.getContext('webgl',{alpha:true,antialias:true});
  if(!gl)throw Error('WebGL unavailable');
+ const ext=gl.getExtension('WEBGL_debug_renderer_info');
+ const software=ext&&/SwiftShader|llvmpipe/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+ if(software)throw Error('Static preview on software rendering');
  const program=gl.createProgram();
  function shader(type,source){
   const s=gl.createShader(type);
@@ -568,7 +571,7 @@ document.querySelectorAll('article .cover').forEach(cover=>{
     const win=frame.contentWindow;
     button.textContent='× Закрыть';
     frame.classList.add('live');
-    if(motion.matches)return;
+    if(motion.matches||new URL(cover.href).origin!==location.origin)return;
     const begin=performance.now()+3600;
     function scroll(now){
      if(preview!==state||!frame.isConnected)return;
@@ -605,7 +608,7 @@ if(requestForm){
  const submit=f.querySelector('button'), type=f.querySelector('select');
  type.add(new Option('Нужна консультация'));
  const questions=[
-  ['Цель','Привлекать заявки','Продавать товары','Принимать записи','Показать работы','Автоматизировать задачи'],
+  ['Цель','Автоматизировать задачи','Улучшить сайт','Привлекать заявки','Продавать товары','Принимать записи','Показать работы'],
   ['Бюджет','До 10 000 ₽','10–20 тыс. ₽','Больше 20 тыс. ₽','Нужен расчёт'],
   ['Срок','В течение месяца','Через 1–2 месяца','Без точной даты']
  ];

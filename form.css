@@ -381,3 +381,4 @@ nav{gap:clamp(16px,2.55vw,50px)}
 .care-note{padding:0 4vw 5vw;color:#adc0ff}
 .care-note a{border-bottom:1px solid}
 @media(max-width:740px){#home h1{font-size:clamp(33px,min(12vw,7svh),66px)}#services .offer{display:grid;gap:12px;padding:24px 0}#services .offer strong{color:#2047da}#services h2{margin-bottom:24px}.price-tabs button{font-size:14px;padding:9px 13px}#calculator.pricing{padding-top:94px}.pricing .calc-option .rate{font-size:13px}.pricing .calc-option small{font-size:13px}.pricing .calc-option{display:flex;gap:8px}.pricing .calc-option>span:first-of-type{min-width:0;flex:1}}
+#home h1{font-size:min(6.1vw,11vh);line-height:1.04;letter-spacing:-.068em}

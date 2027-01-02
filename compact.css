@@ -1,0 +1,41 @@
+#home h1{font-size:min(6vw,10.8vh);line-height:1.02;letter-spacing:-.065em}
+#home .intro{max-width:25em}
+#home .actions a:first-child{box-shadow:0 8px 38px #214bfb29}
+#services{padding-block:clamp(48px,6vw,110px);border-block:1px solid #ffffff1f}
+#flow{position:absolute;top:0}
+#services h2{font-size:clamp(32px,4.5vw,92px);margin:0}
+.sectiontitle,.route div,.extras{display:flex;align-items:center;justify-content:space-between}
+.sectiontitle a,.extras{color:#bcc1ce;font-size:clamp(14px,1.1vw,20px)}
+.extras a:first-child{color:#94afff}
+.routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1vw,24px);margin:32px 0 24px}
+.route{display:flex;flex-direction:column;align-items:stretch;padding:clamp(18px,1.85vw,46px);background:linear-gradient(148deg,#191b24,#101115);border:1px solid #ffffff1a;border-radius:22px}
+.route div{margin-bottom:clamp(24px,2.7vw,56px)}
+.route svg{width:clamp(24px,2.2vw,45px);fill:none;stroke:#7699ff;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+.route svg+svg{width:21px;stroke:#bfc1cf}
+.route h3{font-size:clamp(19px,1.82vw,44px);font-weight:560;letter-spacing:-.045em;line-height:1.12}
+.route p{margin:10px 0 24px;color:#b9bbc6;font-size:clamp(14px,1.13vw,24px);max-width:22ch;line-height:1.4}
+.route b{margin-top:auto;font-size:clamp(16px,1.28vw,30px);font-weight:570;letter-spacing:-.03em}
+.route:focus-visible,.route:active{outline:2px solid #628bff}
+#works .cover{border-radius:18px}
+#industries{padding-block:3vw 6vw}
+@media(hover:hover){.route:hover{transform:translateY(-5px);background:linear-gradient(145deg,#20367b,#14182b);border-color:#456cff}.sectiontitle a:hover,.extras a:hover{color:white}}
+@media(max-width:1000px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px),(max-width:950px) and (max-height:500px){
+#home h1{font-size:min(11vw,6.3svh);margin:0}
+#home .art{width:min(78vw,29svh)}
+#home .intro{max-width:none}
+#home .actions a{font-size:clamp(12px,3.4vw,16px)}
+#services{padding:38px 4vw}
+.routes{gap:9px;margin:22px 0 18px}
+.route{padding:4vw 3vw;border-radius:16px}
+.route div{margin:0 0 20px}
+.route svg+svg{width:17px}
+.route h3{font-size:clamp(14px,4.3vw,22px)}
+.route p{font-size:clamp(12px,3.5vw,17px);margin:8px 0 17px}
+.route b{font-size:clamp(14px,3.8vw,20px)}
+#services h2{font-size:7.4vw}
+.extras,.sectiontitle a{font-size:clamp(12px,3.4vw,16px)}
+.extras a,.sectiontitle a{padding-block:12px}
+}
+@media(prefers-reduced-motion:reduce){.route:hover{transform:none}}
+html{scroll-behavior:auto}@media(prefers-reduced-motion:no-preference){html:focus-within{scroll-behavior:smooth}}
